@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Dữ liệu viễn thám nặng (ERA5, Copernicus, Natural Earth)
+data/*
+!data/DATA_README.md
+
+# Bảo mật thông tin cá nhân và minh chứng bài nộp theo quy tắc 6
+work/step_4_9/author_info/
+work/step_4_9/receipts_and_proof/
+output/step_4_9/08_Submission_Confirmation/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
