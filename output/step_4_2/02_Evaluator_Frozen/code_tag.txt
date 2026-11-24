@@ -1,0 +1,8 @@
+TAG: evaluator-frozen-v1
+MODULE: src/evaluator/
+DATE: 2026-11-24
+COMMIT_NOTE: Frozen evaluator modules (evaluator.py, route_geometry.py, weather.py, constraints.py, result_table.py, map_domain.py) and configs for iCDID 2027 paper pipeline.
+RESPONSIBLE_MEMBERS: Nguyễn Trần Như Nguyệt, Đặng Long Ngũ
+UNIT_TESTS: 8/8 PASSED (work/step_4_2/tests/test_frozen_evaluator.py)
+RUNTIME_1_FE: 10.21 s (Mean over 10 iterations on R01 full-route)
+STATUS: FROZEN

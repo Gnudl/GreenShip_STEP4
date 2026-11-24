@@ -1,0 +1,49 @@
+================================================================================
+BÁO CÁO ĐO ĐẠC HIỆU NĂNG VÀ PHÂN TÍCH ĐIỂM NGHẼN EVALUATOR (STEP 4.2)
+Phiên bản: evaluator-frozen-v1 | Ngày đo: 24/11/2026
+Người thực hiện: Nguyễn Trần Như Nguyệt, Đặng Long Ngũ
+================================================================================
+
+1. CHI PHÍ KHỞI ĐỘNG (COLD START - CHỈ TẢI 1 LẦN TRONG BỘ NHỚ RAM):
+   - Tải dữ liệu NetCDF khí tượng hải văn (Gió, Sóng, Dòng chảy): 0.4868 s
+   - Nạp và lập chỉ mục đa giác đất liền (Natural Earth Shapefile):   0.2226 s
+   - TỔNG CHI PHÍ NẠP DỮ LIỆU BAN ĐẦU:                               0.7094 s
+   (*) Lưu ý kỹ thuật: Toàn bộ dữ liệu được nạp vào RAM một lần và tái sử dụng
+       cho tất cả các cá thể trong quần thể và các thế hệ tối ưu hóa.
+
+2. PHÂN TÍCH THÀNH PHẦN CHI PHÍ CHO 1 LƯỢT ĐÁNH GIÁ (1 FE TRÊN TUYẾN R01):
+   - Tuyến thử nghiệm: Hải Phòng – Cái Mép (Cự ly 779.60 NM)
+   - Số mẫu trắc địa nội suy (spacing <= 5.0 NM):                    162 mẫu
+   - Kiểm tra cắt đa giác đất liền (Spatial land intersection):     9522.54 ms (92.2%)
+   - Tra cứu và nội suy thời tiết 4D (Weather 4D lookups):           803.61 ms (7.8%)
+   - Tính toán cơ học tiêu thụ nhiên liệu và CO2 (Ship physics):     1.09 ms (<0.1%)
+   - TỔNG THỜI GIAN VÒNG LẶP NỘI SUY (In-memory loop):               10327.24 ms
+
+3. KẾT QUẢ THỐNG KÊ THỜI GIAN THỰC THI (BENCHMARK QUA 10 LẦN CHẠY LIÊN TIẾP):
+   - Thời gian trung bình (Mean):                                    10213.45 ms (10.2135 s / FE)
+   - Độ lệch chuẩn (Std):                                            47.76 ms
+   - Nhanh nhất (Min):                                               10138.47 ms
+   - Chậm nhất (Max):                                                10309.22 ms
+   - Trung vị (Median):                                              10210.02 ms
+
+4. PHÂN TÍCH ĐIỂM NGHẼN & TỐI ƯU HÓA (BOTTLENECK ANALYSIS):
+   - Điểm nghẽn lớn nhất: Kiểm tra giao cắt đa giác đất liền chiếm ~92.2% tổng
+     thời gian tính toán do phải đối soát 162 đoạn trắc địa với hệ thống đa giác
+     phức tạp của bản đồ Natural Earth 1:10m.
+   - Truy vấn nội suy thời tiết 4D chiếm ~7.8% thời gian (trên 3 lưới NetCDF
+     ERA5 gió, ERA5 sóng, Copernicus dòng chảy).
+   - Tính toán tiêu thụ nhiên liệu cơ học chiếm <0.1% thời gian.
+   - Giải pháp tăng tốc đã áp dụng:
+     + Nạp NetCDF và Shapefile vào RAM một lần duy nhất, tránh đọc I/O đĩa.
+     + Tuyến không khả thi (cắt đất liền) được loại bỏ ngay lập tức ở giai đoạn
+       kiểm tra hình học ban đầu mà không cần gọi nội suy thời tiết (chỉ tốn ~50ms).
+
+5. TÍNH TOÁN NGÂN SÁCH ĐÁNH GIÁ HÀM MỤC TIÊU (FE BUDGET PLANNING):
+   - Đối với tuyến toàn phần Hải Phòng – Cái Mép (162 mẫu lấy mẫu):
+     + Với FE = 300: ~ 3.064 s (~ 51.1 phút / seed)
+     + Với FE = 500: ~ 5.107 s (~ 85.1 phút / seed)
+   - Đối với mini-case ngoài khơi (hoặc khi quần thể có nhiều cá thể bị loại sớm):
+     + Thời gian đánh giá trung bình 1 FE giảm xuống còn ~ 0.5 - 2.0 s.
+   => KẾT LUẬN: Đề xuất áp dụng ngân sách thử nghiệm FE = 300 cho giai đoạn Pilot
+      (Step 4.4) và FE = 300 đến 500 cho giai đoạn Preliminary Benchmark (Step 4.5).
+================================================================================
