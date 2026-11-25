@@ -13,7 +13,7 @@
 | :---: | :---: | :---: | :---: | :--- | :---: |
 | **Step 4.1** | Cả nhóm | 24/11/2026 | **Hoàn thành** | [`output/step_4_1/01_Paper_Scope.docx`](./output/step_4_1/01_Paper_Scope.docx) | *(N/A)* |
 | **Step 4.2** | Nguyệt, Ngũ | 24/11/2026 | **Hoàn thành** | [`output/step_4_2/02_Evaluator_Frozen/`](./output/step_4_2/02_Evaluator_Frozen/) | `evaluator-frozen-v1` |
-| **Step 4.3** | Ngũ, Thùy | 30/11/2026 | Chưa bắt đầu | [`output/step_4_3/03_Route_Adapter/`](./output/step_4_3/03_Route_Adapter/) | `adapter-v1` |
+| **Step 4.3** | Ngũ, Thùy | 30/11/2026 | **Hoàn thành** | [`output/step_4_3/03_Route_Adapter/`](./output/step_4_3/03_Route_Adapter/) | `adapter-v1` |
 | **Step 4.4** | Ngũ, Thùy | 03/12/2026 | Chưa bắt đầu | [`output/step_4_4/04_COA_RIME_Pilot/`](./output/step_4_4/04_COA_RIME_Pilot/) | `hybrid-pilot-v1` |
 | **Step 4.5** | Thùy, Nguyệt | 05/12/2026 | Chưa bắt đầu | [`output/step_4_5/05_Preliminary_Results.csv`](./output/step_4_5/05_Preliminary_Results.csv) | `preliminary-results-v1` |
 | **Step 4.6** | Cả nhóm | 06/12/2026 | Chưa bắt đầu | [`output/step_4_6/05b_Paper_Decision_Memo.docx`](./output/step_4_6/05b_Paper_Decision_Memo.docx) | *(N/A)* |

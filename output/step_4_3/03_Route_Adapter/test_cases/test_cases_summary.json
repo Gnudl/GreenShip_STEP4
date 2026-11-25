@@ -1,0 +1,410 @@
+[
+  {
+    "route_id": "TC01_VALID",
+    "route_name": "Tuyến hợp lệ 5 waypoints",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        107.5,
+        20.2
+      ],
+      [
+        109.5,
+        15.0
+      ],
+      [
+        109.8,
+        12.0
+      ],
+      [
+        107.8,
+        10.2
+      ],
+      [
+        106.97,
+        10.34
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": true,
+    "adapter_fitness": 59.344879,
+    "metrics": {
+      "feasible": true,
+      "distance_nm": 775.55323,
+      "fuel_t": 59.344879,
+      "duration_h": 62.468294,
+      "co2_t": 184.799953,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 9.8767
+    },
+    "violations_summary": {
+      "hard_violation_count": 0,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 0,
+      "hard_codes": [],
+      "soft_codes": []
+    }
+  },
+  {
+    "route_id": "TC02_LAND_CROSSING",
+    "route_name": "Tuyến cắt đất",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        105.8,
+        19.0
+      ],
+      [
+        105.9,
+        17.5
+      ],
+      [
+        106.2,
+        15.5
+      ],
+      [
+        106.5,
+        13.5
+      ],
+      [
+        106.8,
+        11.5
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": false,
+    "adapter_fitness": 1102300.0,
+    "metrics": {
+      "feasible": false,
+      "distance_nm": 634.184767,
+      "fuel_t": 50.010437,
+      "duration_h": 52.642565,
+      "co2_t": 155.7325,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 1.7468
+    },
+    "violations_summary": {
+      "hard_violation_count": 93,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 93.0,
+      "hard_codes": [
+        "LAND_CROSSING",
+        "MANDATORY_WEATHER_INVALID"
+      ],
+      "soft_codes": []
+    }
+  },
+  {
+    "route_id": "TC03_NEAR_SHORE",
+    "route_name": "Tuyến sát bờ",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        107.05,
+        20.1
+      ],
+      [
+        106.9,
+        18.2
+      ],
+      [
+        108.15,
+        16.2
+      ],
+      [
+        109.25,
+        13.8
+      ],
+      [
+        107.25,
+        10.35
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": false,
+    "adapter_fitness": 1030800.0,
+    "metrics": {
+      "feasible": false,
+      "distance_nm": 694.417732,
+      "fuel_t": 54.38181,
+      "duration_h": 57.24401,
+      "co2_t": 169.344956,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 4.4067
+    },
+    "violations_summary": {
+      "hard_violation_count": 28,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 28.0,
+      "hard_codes": [
+        "LAND_CROSSING",
+        "MANDATORY_WEATHER_INVALID"
+      ],
+      "soft_codes": []
+    }
+  },
+  {
+    "route_id": "TC04_OUT_OF_COVERAGE",
+    "route_name": "Tuyến vượt coverage",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        107.5,
+        20.2
+      ],
+      [
+        112.5,
+        17.5
+      ],
+      [
+        113.0,
+        15.0
+      ],
+      [
+        109.8,
+        12.0
+      ],
+      [
+        106.97,
+        10.34
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": false,
+    "adapter_fitness": 1107821.6325,
+    "metrics": {
+      "feasible": false,
+      "distance_nm": 987.230059,
+      "fuel_t": 77.870066,
+      "duration_h": 81.96849,
+      "co2_t": 242.487385,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 7.6589
+    },
+    "violations_summary": {
+      "hard_violation_count": 98,
+      "soft_violation_count": 1,
+      "total_normalized_violation": 98.216325,
+      "hard_codes": [
+        "LAND_CROSSING",
+        "MANDATORY_WEATHER_INVALID",
+        "OUT_OF_DOMAIN_BOUNDS"
+      ],
+      "soft_codes": [
+        "EXCESSIVE_DETOUR"
+      ]
+    }
+  },
+  {
+    "route_id": "TC05_MISSING_WEATHER",
+    "route_name": "Tuyến thiếu dữ liệu thời tiết",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        107.5,
+        20.2
+      ],
+      [
+        109.5,
+        15.0
+      ],
+      [
+        109.8,
+        12.0
+      ],
+      [
+        107.8,
+        10.2
+      ],
+      [
+        106.97,
+        10.34
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": false,
+    "adapter_fitness": 1173800.0,
+    "metrics": {
+      "feasible": false,
+      "distance_nm": 775.55323,
+      "fuel_t": 61.397964,
+      "duration_h": 64.629436,
+      "co2_t": 191.19326,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 8.9921
+    },
+    "violations_summary": {
+      "hard_violation_count": 158,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 158.0,
+      "hard_codes": [
+        "MANDATORY_WEATHER_INVALID"
+      ],
+      "soft_codes": []
+    }
+  },
+  {
+    "route_id": "TC06_R01_NAIVE_5WP",
+    "route_name": "Rút gọn R01 từ 9 xuống 5 WP (kiểm tra lại đoạn nối)",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        107.5,
+        20.2
+      ],
+      [
+        108.3,
+        17.5
+      ],
+      [
+        109.5,
+        15.0
+      ],
+      [
+        109.8,
+        12.0
+      ],
+      [
+        107.8,
+        10.2
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": false,
+    "adapter_fitness": 1001100.0,
+    "metrics": {
+      "feasible": false,
+      "distance_nm": 763.367959,
+      "fuel_t": 58.319314,
+      "duration_h": 61.388751,
+      "co2_t": 181.606342,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 9.5588
+    },
+    "violations_summary": {
+      "hard_violation_count": 1,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 1.0,
+      "hard_codes": [
+        "LAND_CROSSING"
+      ],
+      "soft_codes": []
+    }
+  },
+  {
+    "route_id": "TC07_MINI_OFFSHORE",
+    "route_name": "Mini-case ngoài khơi (Bước 6)",
+    "waypoints": [
+      [
+        110.2,
+        15.0
+      ],
+      [
+        110.2,
+        14.7
+      ],
+      [
+        110.25,
+        14.4
+      ],
+      [
+        110.2,
+        14.1
+      ],
+      [
+        110.15,
+        13.85
+      ],
+      [
+        110.2,
+        13.65
+      ],
+      [
+        110.2,
+        13.5
+      ]
+    ],
+    "feasible": true,
+    "adapter_fitness": 6.847293,
+    "metrics": {
+      "feasible": true,
+      "distance_nm": 90.716258,
+      "fuel_t": 6.847293,
+      "duration_h": 7.207676,
+      "co2_t": 21.322469,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 1.2892
+    },
+    "violations_summary": {
+      "hard_violation_count": 0,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 0,
+      "hard_codes": [],
+      "soft_codes": []
+    }
+  }
+]
