@@ -22,7 +22,7 @@
 
 1. **Khắc phục hiện tượng mức phạt phẳng (Flat Fitness Plateau):**
    * Ở lần chạy thăm dò đầu tiên, khi `early_reject_land=True` trả về mức phạt cố định `1,001,100.0` cho mọi tuyến cắt đất, cả 3 thuật toán đều bị kẹt ở cùng một cá thể khởi tạo đầu tiên do không phân biệt được mức độ vi phạm.
-   * Sau khi hiệu chỉnh `RouteAdapter` để tính mức phạt phân cấp theo số đoạn cắt đất (`land_violating_segments`) và cự ly tuyến (`0.0001 * distance_nm`), các thuật toán đã có tín hiệu dẫn hướng để giảm số đoạn vi phạm (từ 2 đoạn xuống 1 đoạn ở COA và Hybrid) và giảm cự ly từ `1816.66 NM` xuống `1331.23 NM` (Hybrid) và `1505.18 NM` (COA).
+   * Sau khi hiệu chỉnh `RouteAdapter` để phạt phân cấp theo số đoạn cắt đất và cự ly tuyến (`0.0001 * distance_nm`), fitness tốt nhất của ba thuật toán không còn trùng nhau (xem bảng mục 1). Số liệu của lần chạy đầu (mức phạt phẳng) đã bị ghi đè và không còn log để đối chiếu, nên không nêu con số cụ thể về lần đó.
 2. **Kiểm soát ngân sách FE và tái lập seed:**
    * Cả ba thuật toán đều dừng chính xác tại `60/60 FE` thông qua lớp bọc `CountedObjective`, không có hiện tượng vượt ngân sách đánh giá ở bước lai ghép.
    * Bộ kiểm thử `test_hybrid_pilot.py` ghi nhận 3/3 ca đạt chuẩn về giới hạn biên (`check_bounds`), đếm FE và tính tái lập theo cùng `seed`.

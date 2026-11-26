@@ -60,7 +60,7 @@ Toàn bộ các tham số động lực học và kinh tế của tàu được 
 
 * **Chi phí tính toán thực tế đo đạc:**
   * Tuyến hợp lệ đầy đủ (162 mẫu trắc địa): **~10,2 giây / 1 FE**.
-  * Tuyến cắt đất liền (bị loại sớm ở bước kiểm tra hình học): **~50 ms / 1 FE**.
+  * Tuyến cắt đất liền (bị loại sớm ở bước kiểm tra hình học): **chưa ổn định**: đo lẻ 1 tuyến cắt đất ~0,6 s; trong Pilot STEP 4.4 (180 FE đều bị loại sớm) trung bình ~6–7 s/FE, tối đa ~17 s, vì bước kiểm tra hình học trên tuyến dài vẫn tốn thời gian.
 * **Đề xuất ngân sách FE cho Step 4.4 và Step 4.5:**
   * Đối với bài toán định tuyến toàn tuyến trên 5 random seeds, nên sử dụng **ngân sách $FE = 300$** trong các thử nghiệm thăm dò ban đầu.
   * Nếu chạy trên máy cá nhân có giới hạn thời gian, có thể kết hợp chạy trên **mini-case ngoài khơi** (Vũng Tàu – Quy Nhơn) để tăng tốc độ hội tụ trước khi chạy nghiệm thu trên toàn tuyến.
