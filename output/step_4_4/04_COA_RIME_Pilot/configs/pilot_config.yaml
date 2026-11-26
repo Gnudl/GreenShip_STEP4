@@ -1,0 +1,23 @@
+# Cấu hình thí nghiệm Pilot (STEP 4.4)
+experiment_id: step4_4_coa_rime_hybrid_pilot
+algorithm_budget:
+  population_size: 10
+  max_fe: 60
+  dimension: 10
+  intermediate_waypoints: 5
+  seeds: [42]
+  early_reject_land: true
+
+bounds:
+  lon_min: 105.0
+  lon_max: 111.0
+  lat_min: 9.0
+  lat_max: 22.0
+
+hybrid_design:
+  type: population_partition_with_global_best_sharing
+  coa_ratio: 0.5
+  rime_ratio: 0.5
+  q_learning_enabled: false
+  sharing_frequency: every_generation
+  notes: "Giữ nguyên toán tử COA và RIME từ STEP 3; chia đôi quần thể (5 COA + 5 RIME) dùng chung CountedObjective và global best_solution."

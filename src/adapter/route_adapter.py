@@ -294,13 +294,19 @@ class RouteAdapter:
             geom_info = danh_gia_hinh_hoc_tuyen(route_dict, self.land, spacing_nm)
             if geom_info.get("crosses_land", False):
                 elapsed = time.perf_counter() - t0
+                viol_segs = geom_info.get("land_violating_segments", [])
+                n_viol_segs = max(1, len(viol_segs))
+                dist_nm = float(geom_info["distance_nm"])
+                # Tạo mức phạt phân cấp theo số đoạn cắt đất và cự ly để tránh flat fitness plateau
+                norm_viol = round(float(n_viol_segs) + 0.0001 * dist_nm, 6)
                 land_viol = tao_vi_pham(
                     "LAND_CROSSING",
                     "hard",
                     "Tuyến cắt polygon đất liền (loại sớm tại bộ kiểm tra hình học).",
                     {
-                        "segment_indices": geom_info.get("land_crossing_segments", []),
-                        "sample_count": geom_info.get("land_crossing_sample_count", 0),
+                        "segment_indices": viol_segs,
+                        "violating_segment_count": n_viol_segs,
+                        "distance_nm": round(dist_nm, 6),
                     },
                     1.0,
                 )
@@ -309,10 +315,10 @@ class RouteAdapter:
                     "route_name": name,
                     "feasible": False,
                     "violations": {"hard": [land_viol], "soft": []},
-                    "hard_violation_count": 1,
+                    "hard_violation_count": n_viol_segs,
                     "soft_violation_count": 0,
-                    "total_normalized_violation": 1.0,
-                    "distance_nm": round(float(geom_info["distance_nm"]), 6),
+                    "total_normalized_violation": norm_viol,
+                    "distance_nm": round(dist_nm, 6),
                     "duration_h": None,
                     "fuel_t": None,
                     "co2_t": None,
@@ -320,7 +326,7 @@ class RouteAdapter:
                     "geometry": geom_info,
                 }
                 return self._format_output(
-                    early_res, coord_check, elapsed, early_rejected=True
+                    early_res, coord_check, elapsed, early_rejected=True, route_dict=route_dict
                 )
 
         # Đánh giá thống nhất qua evaluate_route() đóng băng
