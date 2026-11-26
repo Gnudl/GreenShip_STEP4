@@ -239,9 +239,8 @@ def main():
     ax[0].set_ylim(57.5, 75)
     no_feas = [f"{x['algorithm']} seed {x['seed']}" for x in per_run if x["init_mode"] == "informed" and not x["found_feasible"]]
     max_fuel = max(x["best_fuel_t"] for x in per_run if x["best_fuel_t"] != "")
-    ax[0].text(0.02, 0.02, f"Không vẽ (không có tuyến khả thi): {', '.join(no_feas)}\nTrục y cắt ở 75 t; giá trị lớn nhất quan sát = {max_fuel:.1f} t",
-               transform=ax[0].transAxes, fontsize=7.5, va="bottom", bbox=dict(facecolor="white", alpha=0.85, edgecolor="#999"))
-    ax[0].set_xlabel("FE")
+    ax[0].set_xlabel("FE\nKhông vẽ (không có tuyến khả thi): " + ", ".join(no_feas) + "\n"
+                     f"Trục y cắt ở 75 t; giá trị lớn nhất quan sát = {max_fuel:.1f} t", fontsize=8)
     ax[0].set_ylabel("Fuel ước tính tốt nhất so far (t), chỉ nghiệm khả thi")
     ax[0].set_title("Hội tụ (khởi tạo informed, mỗi đường là một seed)")
     ax[0].legend(fontsize=8)
