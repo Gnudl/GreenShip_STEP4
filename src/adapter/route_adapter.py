@@ -68,12 +68,14 @@ class RouteAdapter:
         weather: Optional[Any] = None,
         land: Optional[Any] = None,
         auto_load_resources: bool = True,
+        normalized_space: bool = False,
     ) -> None:
         self.origin = [float(origin[0]), float(origin[1])]
         self.destination = [float(destination[0]), float(destination[1])]
         self.num_intermediate = int(num_intermediate)
         self.vector_dim = 2 * self.num_intermediate
         self.bounds = dict(bounds) if bounds is not None else dict(BOUNDS_DEFAULT)
+        self.normalized_space = bool(normalized_space)
 
         self._owns_weather = False
         root = _tim_thu_muc_goc()
@@ -127,8 +129,8 @@ class RouteAdapter:
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         self.close()
 
-    def get_bounds_arrays(self) -> Tuple[List[float], List[float]]:
-        """Trả về (lb, ub) độ dài D=2K theo thứ tự [lon_1, lat_1, ..., lon_K, lat_K]."""
+    def get_physical_bounds_arrays(self) -> Tuple[List[float], List[float]]:
+        """Trả về biên địa lý (lb, ub) độ dài D=2K theo thứ tự [lon_1, lat_1, ..., lon_K, lat_K]."""
         lb: List[float] = []
         ub: List[float] = []
         for _ in range(self.num_intermediate):
@@ -136,20 +138,50 @@ class RouteAdapter:
             ub.extend([self.bounds["lon_max"], self.bounds["lat_max"]])
         return lb, ub
 
+    def get_bounds_arrays(self) -> Tuple[List[float], List[float]]:
+        """Trả về (lb, ub) cho optimizer: [-1, 1]^D nếu normalized_space=True, ngược lại là biên địa lý."""
+        if self.normalized_space:
+            return [-1.0] * self.vector_dim, [1.0] * self.vector_dim
+        return self.get_physical_bounds_arrays()
+
+    def normalize_vector(self, physical_vector: Sequence[float]) -> List[float]:
+        """Ánh xạ tuyến tính vector địa lý [lb, ub] -> miền đối xứng [-1, 1]^D."""
+        if len(physical_vector) != self.vector_dim:
+            raise ValueError(
+                f"Vector phải có đúng {self.vector_dim} phần tử (nhận được {len(physical_vector)})."
+            )
+        lb, ub = self.get_physical_bounds_arrays()
+        return [
+            2.0 * (float(x) - lo) / (hi - lo) - 1.0
+            for x, lo, hi in zip(physical_vector, lb, ub)
+        ]
+
+    def denormalize_vector(self, norm_vector: Sequence[float]) -> List[float]:
+        """Ánh xạ tuyến tính ngược vector chuẩn hóa [-1, 1]^D -> tọa độ địa lý [lb, ub]."""
+        if len(norm_vector) != self.vector_dim:
+            raise ValueError(
+                f"Vector phải có đúng {self.vector_dim} phần tử (nhận được {len(norm_vector)})."
+            )
+        lb, ub = self.get_physical_bounds_arrays()
+        return [
+            lo + 0.5 * (float(z) + 1.0) * (hi - lo)
+            for z, lo, hi in zip(norm_vector, lb, ub)
+        ]
+
     def decode_vector(self, vector: Sequence[float]) -> List[List[float]]:
         """Giải mã vector 1D độ dài 2K thành K waypoint [[lon, lat], ...]."""
         if len(vector) != self.vector_dim:
             raise ValueError(
                 f"Vector phải có đúng {self.vector_dim} phần tử (nhận được {len(vector)})."
             )
+        raw_vals = [float(v) for v in vector]
+        if not all(math.isfinite(v) for v in raw_vals):
+            raise ValueError("Vector chứa giá trị không hữu hạn (NaN hoặc Inf).")
+        phys_vals = self.denormalize_vector(raw_vals) if self.normalized_space else raw_vals
         waypoints: List[List[float]] = []
         for idx in range(self.num_intermediate):
-            lon = float(vector[2 * idx])
-            lat = float(vector[2 * idx + 1])
-            if not (math.isfinite(lon) and math.isfinite(lat)):
-                raise ValueError(
-                    f"Waypoint trung gian {idx + 1} chứa giá trị không hữu hạn: [{lon}, {lat}]."
-                )
+            lon = phys_vals[2 * idx]
+            lat = phys_vals[2 * idx + 1]
             waypoints.append([round(lon, 6), round(lat, 6)])
         return waypoints
 
