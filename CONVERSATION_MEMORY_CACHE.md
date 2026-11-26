@@ -84,3 +84,9 @@ untime_profiling.json](./work/step_4_2/logs/runtime_profiling.json)
 * **Step 4.7 (Hạn 07/12):** Hoàn thành Abstract Draft v1 (200–250 từ).
 * **Step 4.8 (Hạn 08/12):** Hoàn thiện Abstract Final (bstract-final-v1).
 * **Step 4.9 (Hạn 09/12):** Nộp bài chính thức trước hạn chót 10/12/2026.
+
+
+---
+
+## 7. QUY TẮC LÀM VIỆC CHO AGENT (17 LỆNH)
+Toàn văn tại [RULES_AGENT.md](./RULES_AGENT.md). Tóm tắt nhóm: (1) bằng chứng: mọi số có file nguồn, đo trước nói sau, không ghi đè log; (2) trung thực: báo lỗi trước, không tự chấm điểm, ghi nguyên kết quả xấu, giữ luật ngôn ngữ; (3) quy trình: checklist từ hướng dẫn, không đường tắt, nêu rõ thay đổi, không ngoài phạm vi, hỏi khi cần chọn; (4) kiểm tra độc lập: tự chạy lại, tìm lỗi chứ không xác nhận, người viết không tự kiểm; (5) hướng nghiên cứu: gắn với RQ, nêu giới hạn kết luận.

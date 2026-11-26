@@ -44,7 +44,8 @@
     "Không khẳng định vượt quá mô hình: Tuyệt đối không tuyên bố tiết kiệm nhiên liệu do giảm cản sóng (vì công suất máy cố định); không gọi tránh đất liền là tránh cạn (vì thiếu độ sâu bathymetry); không gọi ngưỡng sóng 2m là vận hành thực tế.",
     "Tự chủ tri thức khoa học: Mọi phân tích xuất phát từ thấu hiểu sâu sắc của nhóm, không sao chép nguyên văn suy diễn của AI.",
     "Thận trọng ngôn ngữ khoa học (Không khẳng định khi chưa chứng minh): Tuyệt đối không dùng từ ngữ mang tính xác định hoặc khẳng định chắc chắn khi chưa có bằng chứng thực nghiệm trực tiếp hoặc kiểm định thống kê; luôn phân biệt rõ giữa kết quả đã quan sát trên log và dự kiến/giả thuyết.",
-    "Định dạng văn bản chuẩn: Times New Roman, 13pt body, màu đen #000000, giãn dòng 1.25 lines, 0 ô trống trong bảng."
+    "Định dạng văn bản chuẩn: Times New Roman, 13pt body, màu đen #000000, giãn dòng 1.25 lines, 0 ô trống trong bảng.",
+    "Tuân thủ 17 lệnh làm việc cho agent tại RULES_AGENT.md (bằng chứng, trung thực, quy trình, kiểm tra độc lập, hướng nghiên cứu)."
   ],
   "step_4_1_paper_scope": {
     "status": "COMPLETED & AUDITED (PASS 100%)",
