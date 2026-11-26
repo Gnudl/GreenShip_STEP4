@@ -19,7 +19,7 @@
 | 9 | `05_Preliminary_Results.csv` | [x] | `output/step_4_5/05_Preliminary_Results.csv` |
 | 10 | Log từng seed | [x] | `output/step_4_5/per_seed_logs/` |
 | 11 | Đồ thị hội tụ và bản đồ | [x] | `output/step_4_5/convergence.png`, `route_map.png` |
-| 12 | Số liệu có nguồn, tái lập được, diễn giải đúng giới hạn | [ ] | Chờ kết quả chạy lại Hybrid seed 42 (`work/step_4_5/raw_logs/repro/`) |
+| 12 | Số liệu có nguồn, tái lập được, diễn giải đúng giới hạn | [x] | Chạy lại Hybrid informed seed 42: 300/300 FE giống log gốc (`work/step_4_5/raw_logs/repro/repro_comparison.json`). Mới kiểm 1 lượt trong 21 |
 
 ## B. Ràng buộc từ các bước trước
 
@@ -48,10 +48,10 @@
 |---|---|:---:|---|
 | D1 | `verify_numbers.py` chạy, số chưa truy vết đã giải thích | [x] | Các số còn lại thuộc 4.2–4.4: `3,114` (số thập phân kiểu Việt), `79.55` (chưa có log), `0.0001` và `1,000,000` (hằng số trong code) |
 | D2 | `scan_wording.py` không còn lượt vi phạm | [x] | `work/step_4_8/review_notes/VERIFY_wording.md` |
-| D3 | Chạy lại một lượt cho cùng kết quả | [ ] | Đang chạy: `work/step_4_5/raw_logs/repro/` |
+| D3 | Chạy lại một lượt cho cùng kết quả | [x] | `work/step_4_5/raw_logs/repro/repro_comparison.json` (vector, fitness, cờ khả thi giống 300/300; lịch sử best-so-far giống) |
 | D4 | Agent kiểm tra độc lập, có mục "điểm có thể sai" | [x] | `work/step_4_8/review_notes/audit_report_step4_5.md` |
 | D5 | Không còn mục bắt buộc sửa chưa xử lý | [x] | 6 điểm của agent kiểm tra đã xử lý: Hs đo lại, ghi chú khởi tạo, bảng seed chung, ghi chú RIME, chú thích hình, phạm vi quét từ ngữ và cụm tiếng Anh |
-| D6 | README cập nhật, tag đã tạo và push | [ ] | Chờ D3 |
+| D6 | README cập nhật, tag đã tạo và push | [x] | Tag `preliminary-results-v1`; README mục Step 4.5 |
 
 ## E. Cách diễn giải được phép
 - Trình bày là kết quả **thăm dò**: số seed, số FE, quần thể và cách khởi tạo ghi cạnh mỗi bảng.

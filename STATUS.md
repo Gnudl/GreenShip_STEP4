@@ -11,7 +11,7 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 | 4.2 | Đóng băng mô hình đánh giá tuyến | Xong |
 | 4.3 | Bộ chuyển vector thành tuyến (adapter) | Xong, tag `adapter-v2`, 11 test đạt |
 | 4.4 | Chạy thử COA, RIME, Hybrid | Xong, Pilot nhỏ chưa có tuyến khả thi |
-| **4.5** | **Thực nghiệm sơ bộ** | **Đã chạy xong 21 lượt, đã có bảng và hình. Còn một lần chạy lại để kiểm tra tái lập** |
+| **4.5** | **Thực nghiệm sơ bộ** | **Xong: 21 lượt, bảng, hình, kiểm tra tái lập 1 lượt (300/300 FE giống), tag `preliminary-results-v1`** |
 | 4.6–4.9 | Quyết định hướng bài, viết và nộp abstract | Chưa bắt đầu |
 
 ## 2. Kết quả 4.5 (khởi tạo có gợi ý, N = 20, 300 lần đánh giá, 5 seed)
@@ -25,12 +25,11 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 2. Hybrid chưa cho thấy tốt hơn COA một cách rõ ràng. Với 4 seed chung, độ chênh nhỏ so với độ dao động giữa các seed.
 3. RIME dừng sinh thêm tuyến khả thi sau khoảng FE 100 và chỉ có trung bình 2,8 tuyến khả thi khác nhau. Chưa rõ nguyên nhân.
 4. Mô hình chưa có vùng đệm quanh bờ, nên tuyến khả thi có thể cách bờ khoảng 1 NM.
-5. Thời gian chạy bị ảnh hưởng bởi chạy 7 lượt song song, nên không dùng làm số đo thời gian tính toán chính thức.
+5. Tái lập mới kiểm 1 lượt trong 21 (Hybrid, seed 42), không phải cả 21 lượt.
+6. Thời gian chạy bị ảnh hưởng bởi chạy 7 lượt song song, nên không dùng làm số đo thời gian tính toán chính thức.
 
 ## 4. Việc tiếp theo
-1. Chờ lần chạy lại Hybrid seed 42 để so với log gốc (kiểm tra tái lập).
-2. Gắn tag `preliminary-results-v1` nếu tái lập đạt.
-3. Sang 4.6: quyết định bài báo viết theo phương án A hay B. Kết quả hiện tại nghiêng về phương án B.
+1. Sang 4.6: quyết định bài báo viết theo phương án A hay B. Kết quả hiện tại nghiêng về phương án B.
 
 ## 5. Cần bạn làm gì
 Chưa cần làm gì. Quyết định tiếp theo của bạn sẽ ở 4.6.

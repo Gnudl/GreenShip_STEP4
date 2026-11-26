@@ -1,0 +1,12 @@
+{
+  "job": "informed_Hybrid_COA_RIME_S42",
+  "fe_original": 300,
+  "fe_repro": 300,
+  "vector_equal": 300,
+  "fitness_equal": 300,
+  "feasible_flag_equal": 300,
+  "compared": 300,
+  "best_fitness_original": 60.9993,
+  "best_fitness_repro": 60.9993,
+  "history_best_equal": true
+}
