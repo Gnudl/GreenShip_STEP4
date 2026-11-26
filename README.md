@@ -78,6 +78,6 @@ Bao_Cao_NCKH/step4/
 ## 📊 Tóm tắt nghiệm thu STEP 4.2 (Evaluator Frozen)
 * **Tag Git:** `evaluator-frozen-v1`
 * **Mô-đun:** `src/evaluator/` (`evaluator.py`, `route_geometry.py`, `weather.py`, `constraints.py`, `map_domain.py`, `result_table.py`).
-* **Kiểm thử bất biến:** `work/step_4_2/tests/test_frozen_evaluator.py` đạt **8/8 PASSED (100%)**.
+* **Kiểm thử bất biến:** `work/step_4_2/tests/test_frozen_evaluator.py` đạt **8/8 ca**.
 * **Đo đạc thời gian thực (1 FE):** Trung bình **10,21 giây / FE** trên tuyến đầy đủ Hải Phòng – Cái Mép (162 mẫu lấy mẫu).
 * **Báo cáo giới hạn mô hình:** Đã lập tại [`output/step_4_2/02_Evaluator_Frozen/notes_limits.md`](./output/step_4_2/02_Evaluator_Frozen/notes_limits.md).

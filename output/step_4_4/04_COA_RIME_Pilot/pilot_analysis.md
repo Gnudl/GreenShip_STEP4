@@ -35,6 +35,8 @@
 * **Nguyên nhân kỹ thuật:**
   1. **Không gian tìm kiếm rộng và hành lang hẹp:** Khởi tạo ngẫu nhiên đều (uniform) trên toàn vùng `[105..111°E, 9..22°N]` ở không gian $D = 10$ chiều khiến xác suất ngẫu nhiên 5 waypoint không cắt đất liền miền Trung và đi lọt vào cửa vịnh Gành Rái – Cái Mép là rất nhỏ.
   2. **Ngân sách FE Pilot quá hạn chế:** Với `pop = 10` và `max_fe = 60`, mỗi thuật toán chỉ thực hiện được 5 thế hệ tiến hóa sau bước khởi tạo (10 FE), có thể chưa đủ để hội tụ từ miền cắt đất sang miền biển mở (giả thuyết, chưa kiểm chứng).
-* **Giới hạn diễn giải:** Vì mới chạy thử nghiệm trên **1 seed duy nhất** với `max_fe = 60` và chưa đạt nghiệm khả thi, kết quả `Hybrid COA–RIME` có `best_adapter_fitness` thấp hơn nhẹ so với `COA` và `RIME` **không đủ cơ sở để khẳng định Hybrid ưu việt hơn**. Việc đánh giá hiệu năng thực sự cần chờ kết quả chạy đa seed (tối thiểu 5 seeds) với ngân sách lớn hơn (`300–500 FE`) ở **STEP 4.5** (hoặc kiểm chứng bổ sung trên mini-case ngoài khơi nếu cần).
+* **Giới hạn diễn giải:** Vì mới chạy thử nghiệm trên **1 seed duy nhất** với `max_fe = 60` và chưa đạt nghiệm khả thi, kết quả `Hybrid COA–RIME` có `best_adapter_fitness` thấp hơn nhẹ so với `COA` và `RIME` **chưa đủ cơ sở để nói Hybrid tốt hơn**. Việc đánh giá hiệu năng thực sự cần chờ kết quả chạy đa seed (tối thiểu 5 seeds) với ngân sách lớn hơn (`300–500 FE`) ở **STEP 4.5** (hoặc kiểm chứng bổ sung trên mini-case ngoài khơi nếu cần).
 
 * **Ghi chú bổ sung từ STEP 4.5:** lần chạy thử Hybrid (1 seed, 100 FE) với khởi tạo một phần quần thể quanh tuyến khả thi có 24/100 lượt đánh giá khả thi; xem `work/step_4_5/trial_note.md`. Đây là một quan sát đơn lẻ, chưa phải kết luận.
+
+* **Ghi chú về cấu hình:** Pilot này chạy với N = 10 và 60 FE để kiểm tra nhanh pipeline. Bảng cấu hình tối thiểu trong hướng dẫn của Thầy ghi N = 20 và FE = 300, nên Pilot lệch cấu hình đó. Các thí nghiệm ở STEP 4.5 dùng N = 20.

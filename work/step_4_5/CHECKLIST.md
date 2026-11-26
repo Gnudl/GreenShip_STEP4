@@ -38,7 +38,7 @@
 
 | # | Vấn đề | Quyết định | Ghi chú |
 |---|---|---|---|
-| C1 | `01_Paper_Scope.docx` ghi quần thể **N = 20**, nhưng Pilot 4.4 chạy **N = 10** | [ ] dùng N = 20 hoặc [ ] sửa 4.1 | Cần thống nhất một giá trị cho cả 3 thuật toán |
+| C1 | `01_Paper_Scope.docx` ghi quần thể **N = 20**, nhưng Pilot 4.4 chạy **N = 10** | [x] dùng N = 20 (khớp bảng cấu hình tối thiểu của Thầy và file 4.1); Pilot 4.4 dùng N = 10 nên đã ghi chú lệch cấu hình | Cần thống nhất một giá trị cho cả 3 thuật toán |
 | C2 | Ngân sách FE: 4.1 ghi 300 (thử nhanh) đến 500–1000 | [ ] chọn FE = ___ | Phải căn cứ thời gian đo thực tế mỗi FE |
 | C3 | Khởi tạo quần thể: ngẫu nhiên toàn vùng hay có kiểm soát quanh tuyến khả thi | [ ] đã chọn: có kiểm soát (người dùng đồng ý 2026-11-26) + một đợt ngẫu nhiên để báo tỷ lệ khả thi | Phải ghi rõ trong báo cáo |
 | C4 | `init_population` đã được thêm vào 3 thuật toán (mặc định `None`) | [ ] commit kèm ghi chú thay đổi | Lệnh 10 |

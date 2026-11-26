@@ -38,21 +38,21 @@ Toàn bộ các tham số động lực học và kinh tế của tàu được 
    * Nhiên liệu tiêu thụ được tính bằng công thức tích lũy thời gian:
      $$\text{Fuel (tấn)} = \frac{P_{\text{service}} (\text{kW}) \times \text{SFOC} (\text{g/kWh}) \times T_{\text{segment}} (\text{giờ})}{10^6}$$
    * Vì công suất $P$ và suất tiêu hao $\text{SFOC}$ là cố định, **nhiên liệu trong mô hình hiện tại tỷ lệ thuận trực tiếp với thời gian hành trình** và sự hỗ trợ/cản trở của dòng chảy tầng mặt ($V_{SOG} = V_{STW} + V_{\text{current}}$).
-   * **Tuyệt đối không tuyên bố:** "Thuật toán giúp tiết kiệm nhiên liệu do giảm cản sóng", vì mô hình hiện tại chưa tích hợp hàm truyền thủy động lực học cản sóng chi tiết.
+   * **Không nêu:** "Thuật toán giúp tiết kiệm nhiên liệu do giảm cản sóng", vì mô hình hiện tại chưa tính lực cản sóng chi tiết.
 
 2. **Về xử lý sóng ($H_s > 2,0\text{ m}$):**
    * Ngưỡng $H_s = 2,0\text{ m}$ được xác định là **Ràng buộc mềm (Soft constraint)**, đóng vai trò là một **Chỉ số rủi ro thời tiết (Weather Risk Index)**.
    * Khi sóng vượt ngưỡng, tuyến vẫn giữ tính khả thi (`feasible = True`), nhưng mức độ vi phạm chuẩn hóa được cộng dồn vào `total_normalized_violation`:
      $$\text{normalized\_severity} = \frac{H_s - 2,0}{2,0} \in [0, 1]$$
-   * Chỉ số này dùng để so sánh mức độ an toàn hàng hải giữa các thuật toán và tuyến cơ sở, **tuyệt đối không quy đổi chỉ số rủi ro này thành lượng nhiên liệu**.
+   * Chỉ số này dùng để so sánh mức độ an toàn hàng hải giữa các thuật toán và tuyến cơ sở, không quy đổi chỉ số này thành lượng nhiên liệu.
 
 3. **Về ràng buộc địa lý:**
    * Ràng buộc tránh đất liền sử dụng dữ liệu đa giác vector `ne_10m_land` (tỉ lệ 1:10.000.000 của Natural Earth).
-   * **Tuyệt đối không tuyên bố:** "Thuật toán tránh cạn", vì dữ liệu hiện tại là đa giác bờ và lục địa, không có dữ liệu độ sâu đáy biển (bathymetry). Mã vi phạm chuẩn là `LAND_CROSSING`.
+   * **Không nêu:** "Thuật toán tránh cạn", vì dữ liệu hiện tại chỉ có đa giác đất liền, không có độ sâu đáy biển (bathymetry). Mã vi phạm dùng là `LAND_CROSSING`.
 
 4. **Về chính sách dữ liệu thiếu (Data Integrity):**
    * Nếu điểm lấy mẫu rơi ngoài phạm vi không gian của dữ liệu khí tượng hải văn hoặc ngoài khoảng thời gian dự báo, hàm lập tức trả về `feasible = False` với mã `MANDATORY_WEATHER_INVALID` hoặc `WEATHER_TIME_OUT_OF_RANGE`.
-   * **Tuyệt đối không:** Thay thế dữ liệu thiếu bằng 0 hoặc giả định thời tiết êm dịu.
+   * **Không làm:** thay dữ liệu thiếu bằng 0 hoặc giả định thời tiết êm.
 
 ---
 

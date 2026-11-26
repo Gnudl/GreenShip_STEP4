@@ -43,7 +43,7 @@ def main():
     algo_name = args[0] if args else "Hybrid_COA_RIME"
     max_fe = int(args[1]) if len(args) > 1 else 100
     seed = int(args[2]) if len(args) > 2 else 42
-    pop_size = 10
+    pop_size = int(args[3]) if len(args) > 3 else 10
 
     log_dir = ROOT_DIR / "work" / "step_4_5" / "raw_logs"
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -82,14 +82,14 @@ def main():
 
     n_feas = sum(r["feasible"] for r in rows)
     summary = {
-        "algorithm": algo_name, "seed": seed, "max_fe": max_fe, "fe_used": counted.fe,
+        "algorithm": algo_name, "seed": seed, "population_size": pop_size, "max_fe": max_fe, "fe_used": counted.fe,
         "feasible_evaluations": n_feas, "feasible_rate": round(n_feas / max(1, len(rows)), 4),
         "best_fitness": float(best_f), "total_runtime_s": total,
         "mean_fe_runtime_s": round(sum(r["fe_runtime_s"] for r in rows) / max(1, len(rows)), 3),
         "init": {"informed_fraction": INFORMED_FRACTION, "sigma_deg": SIGMA_DEG, "seed_vector": SEED_VECTOR.tolist()},
         "best_vector": [round(float(x), 6) for x in best_x],
     }
-    tag = f"trial_{algo_name}_S{seed}_FE{max_fe}"
+    tag = f"trial_{algo_name}_S{seed}_FE{max_fe}_N{pop_size}"
     (log_dir / f"{tag}.json").write_text(json.dumps({"summary": summary, "per_fe": rows}, indent=2), encoding="utf-8")
     with (log_dir / f"{tag}.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
