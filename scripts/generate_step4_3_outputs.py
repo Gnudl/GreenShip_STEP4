@@ -51,11 +51,11 @@ def main() -> None:
         106.8000, 11.5000,
     ]
     vec_tc3_nearshore = [
-        107.0500, 20.1000,
-        106.9000, 18.2000,
-        108.1500, 16.2000,
-        109.2500, 13.8000,
-        107.2500, 10.3500,
+        107.5000, 20.2000,
+        109.2000, 15.0000,
+        109.7500, 12.0000,
+        107.8000, 10.2000,
+        106.9700, 10.3400,
     ]
     vec_tc4_oob = [
         107.5000, 20.2000,
@@ -109,7 +109,13 @@ def main() -> None:
             vec_tc7_mini, route_id="TC07_MINI_OFFSHORE", name="Mini-case ngoài khơi (Bước 6)"
         )
 
-    all_cases = [res_tc1, res_tc2, res_tc3, res_tc4, res_tc5, res_tc6, res_tc7]
+    with RouteAdapter() as late_adp:
+        late_adp.departure_utc = "2024-10-13T00:00:00Z"
+        res_tc4b = late_adp.evaluate_vector(
+            vec_tc1_valid, route_id="TC04B_TIME_COVERAGE", name="Vượt coverage theo thời gian (xuất phát 13/10/2024)"
+        )
+
+    all_cases = [res_tc1, res_tc2, res_tc3, res_tc4, res_tc5, res_tc6, res_tc7, res_tc4b]
 
     # Lưu full log vào work/step_4_3/logs/
     (work_log_dir / "test_cases_full.json").write_text(
@@ -154,9 +160,9 @@ def main() -> None:
         wr = m["wave_risk_index"]
         wr_str = f"{wr['wave_exceedance_count']} mẫu" if wr else "0"
         codes = ", ".join(v["hard_codes"]) if v["hard_codes"] else "Không có"
-        fuel_str = f"{m['fuel_t']:.2f}" if m["fuel_t"] is not None else "N/A"
-        dur_str = f"{m['duration_h']:.2f}" if m["duration_h"] is not None else "N/A"
-        co2_str = f"{m['co2_t']:.2f}" if m["co2_t"] is not None else "N/A"
+        fuel_str = f"{m['fuel_t']:.2f}" if r["feasible"] and m["fuel_t"] is not None else "không dùng (tuyến lỗi)"
+        dur_str = f"{m['duration_h']:.2f}" if r["feasible"] and m["duration_h"] is not None else "không dùng (tuyến lỗi)"
+        co2_str = f"{m['co2_t']:.2f}" if r["feasible"] and m["co2_t"] is not None else "không dùng (tuyến lỗi)"
         dist_str = f"{m['distance_nm']:.2f}" if m["distance_nm"] is not None else "N/A"
         lines.append(
             f"| `{r['route_id']}` | {r['route_name']} | {'**True**' if r['feasible'] else 'False'} | {dist_str} | {fuel_str} | {dur_str} | {co2_str} | {wr_str} | `{r['adapter_fitness']:.2f}` | `{codes}` |"
@@ -164,9 +170,16 @@ def main() -> None:
     lines.extend([
         "",
         "## Nhận xét kỹ thuật",
-        "1. **Kiểm chứng rút gọn R01 (Bước 5):** Ca `TC06_R01_NAIVE_5WP` chứng minh rằng khi rút tuyến R01 từ 9 xuống 5 waypoint trung gian bằng cách bỏ các điểm dẫn luồng vào vịnh Gành Rái, đoạn nối cuối cắt qua đất liền (`LAND_CROSSING`), khẳng định không được mặc nhiên coi tuyến rút gọn là hợp lệ nếu chưa kiểm tra lại toàn bộ đoạn nối mới.",
-        "2. **Chính sách dữ liệu thời tiết thiếu (Bước 3):** Ca `TC05_MISSING_WEATHER` chứng minh khi thiếu dữ liệu ERA5/Copernicus, hệ thống trả về `MANDATORY_WEATHER_INVALID` và `feasible=False`, không bao giờ thay thế bằng giá trị 0.",
-        "3. **Tuân thủ Feasibility-First (Bước 4):** Mọi nghiệm khả thi (`TC01_VALID`, `TC07_MINI_OFFSHORE`) đều có `adapter_fitness < 100`, nhỏ hơn tuyệt đối so với mọi nghiệm không khả thi (`>= 1,001,000`).",
+        "1. **Kiểm chứng rút gọn R01 (Bước 5):** Trên ca `TC06_R01_NAIVE_5WP`, khi rút tuyến R01 từ 9 xuống 5 waypoint trung gian bằng cách bỏ các điểm dẫn luồng vào vịnh Gành Rái, đoạn nối cuối cắt qua đất liền (`LAND_CROSSING`). Kết quả này phù hợp với cảnh báo của Thầy là không mặc nhiên coi tuyến rút gọn là hợp lệ nếu chưa kiểm tra lại toàn bộ đoạn nối mới.",
+        "2. **Chính sách dữ liệu thời tiết thiếu (Bước 3):** Trên ca `TC05_MISSING_WEATHER`, khi thiếu dữ liệu ERA5/Copernicus, hệ thống trả về `MANDATORY_WEATHER_INVALID` và `feasible=False`, không thay thế bằng giá trị 0 (trong ca thử này).",
+        "3. **Tuân thủ Feasibility-First (Bước 4):** Mọi nghiệm khả thi (`TC01_VALID`, `TC07_MINI_OFFSHORE`) đều có `adapter_fitness < 100`, nhỏ hơn mọi nghiệm không khả thi trong các ca thử này (nhỏ nhất ở nhóm không khả thi là 1,001,100).",
+    ])
+    lines.extend([
+        "4. **Tuyến sát bờ (TC03):** tuyến đi cách đỉnh bờ gần nhất khoảng 1,2 NM nhưng không cắt đất nên được coi là khả thi. Mô hình không có vùng đệm an toàn quanh bờ.",
+        "5. **Thiếu dữ liệu thời tiết:** TC05 dùng dữ liệu giả lập (hàm trả về không hợp lệ). Trường hợp dữ liệu thật bị thiếu được thể hiện ở TC02, nơi waypoint nằm trong nội địa và evaluator báo `MANDATORY_WEATHER_INVALID`.",
+        "6. **Vượt coverage theo thời gian (TC04B):** xuất phát 13/10/2024 làm giờ đến vượt mốc dữ liệu 14/10/2024 23:00 UTC; kết quả không khả thi.",
+        "7. **Nhiên liệu, thời gian, CO₂ của tuyến lỗi** được ghi \"không dùng\" trong bảng, vì không được dùng làm bằng chứng tiết kiệm.",
+        "8. **Thang phạt:** tuyến bị loại sớm vì cắt đất (chế độ `early_reject_land`) đếm vi phạm theo số đoạn; tuyến chạy đủ pipeline đếm theo từng mẫu. Hai thang này khác nhau nhưng quy tắc khả thi trước vẫn giữ.",
     ])
     (tc_dir / "test_cases_report.md").write_text("\n".join(lines), encoding="utf-8")
 

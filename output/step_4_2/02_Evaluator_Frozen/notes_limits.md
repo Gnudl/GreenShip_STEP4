@@ -64,3 +64,6 @@ Toàn bộ các tham số động lực học và kinh tế của tàu được 
 * **Đề xuất ngân sách FE cho Step 4.4 và Step 4.5:**
   * Đối với bài toán định tuyến toàn tuyến trên 5 random seeds, nên sử dụng **ngân sách $FE = 300$** trong các thử nghiệm thăm dò ban đầu.
   * Nếu chạy trên máy cá nhân có giới hạn thời gian, có thể kết hợp chạy trên **mini-case ngoài khơi** (Vũng Tàu – Quy Nhơn) để tăng tốc độ hội tụ trước khi chạy nghiệm thu trên toàn tuyến.
+
+## Chưa có vùng đệm quanh bờ
+Ràng buộc đất liền chỉ kiểm tuyến có cắt đa giác đất hay không. Mô hình không có khoảng cách an toàn tối thiểu tới bờ, nên tuyến cách bờ khoảng 1 NM vẫn được coi là khả thi (xem ca TC03 ở STEP 4.3). Tuyến ngắn hơn vì vậy có xu hướng đi sát bờ. Kết quả này không dùng để nói về an toàn hàng hải.

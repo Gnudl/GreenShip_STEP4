@@ -45,7 +45,7 @@
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 9.8767
+      "runtime_s": 15.1361
     },
     "violations_summary": {
       "hard_violation_count": 0,
@@ -101,7 +101,7 @@
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 1.7468
+      "runtime_s": 2.5937
     },
     "violations_summary": {
       "hard_violation_count": 93,
@@ -123,53 +123,50 @@
         20.6667
       ],
       [
-        107.05,
-        20.1
+        107.5,
+        20.2
       ],
       [
-        106.9,
-        18.2
+        109.2,
+        15.0
       ],
       [
-        108.15,
-        16.2
+        109.75,
+        12.0
       ],
       [
-        109.25,
-        13.8
+        107.8,
+        10.2
       ],
       [
-        107.25,
-        10.35
+        106.97,
+        10.34
       ],
       [
         107.08,
         10.42
       ]
     ],
-    "feasible": false,
-    "adapter_fitness": 1030800.0,
+    "feasible": true,
+    "adapter_fitness": 58.546016,
     "metrics": {
-      "feasible": false,
-      "distance_nm": 694.417732,
-      "fuel_t": 54.38181,
-      "duration_h": 57.24401,
-      "co2_t": 169.344956,
+      "feasible": true,
+      "distance_nm": 769.844933,
+      "fuel_t": 58.546016,
+      "duration_h": 61.627385,
+      "co2_t": 182.312293,
       "wave_risk_index": {
         "wave_exceedance_count": 0,
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 4.4067
+      "runtime_s": 14.6714
     },
     "violations_summary": {
-      "hard_violation_count": 28,
+      "hard_violation_count": 0,
       "soft_violation_count": 0,
-      "total_normalized_violation": 28.0,
-      "hard_codes": [
-        "LAND_CROSSING",
-        "MANDATORY_WEATHER_INVALID"
-      ],
+      "total_normalized_violation": 0,
+      "hard_codes": [],
       "soft_codes": []
     }
   },
@@ -219,7 +216,7 @@
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 7.6589
+      "runtime_s": 11.6609
     },
     "violations_summary": {
       "hard_violation_count": 98,
@@ -281,7 +278,7 @@
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 8.9921
+      "runtime_s": 13.3302
     },
     "violations_summary": {
       "hard_violation_count": 158,
@@ -339,7 +336,7 @@
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 9.5588
+      "runtime_s": 13.905
     },
     "violations_summary": {
       "hard_violation_count": 1,
@@ -397,13 +394,72 @@
         "wave_risk_severity_sum": 0.0,
         "max_wave_hs_m": null
       },
-      "runtime_s": 1.2892
+      "runtime_s": 1.8898
     },
     "violations_summary": {
       "hard_violation_count": 0,
       "soft_violation_count": 0,
       "total_normalized_violation": 0,
       "hard_codes": [],
+      "soft_codes": []
+    }
+  },
+  {
+    "route_id": "TC04B_TIME_COVERAGE",
+    "route_name": "Vượt coverage theo thời gian (xuất phát 13/10/2024)",
+    "waypoints": [
+      [
+        106.8333,
+        20.6667
+      ],
+      [
+        107.5,
+        20.2
+      ],
+      [
+        109.5,
+        15.0
+      ],
+      [
+        109.8,
+        12.0
+      ],
+      [
+        107.8,
+        10.2
+      ],
+      [
+        106.97,
+        10.34
+      ],
+      [
+        107.08,
+        10.42
+      ]
+    ],
+    "feasible": false,
+    "adapter_fitness": 1048400.0,
+    "metrics": {
+      "feasible": false,
+      "distance_nm": 775.55323,
+      "fuel_t": 61.732095,
+      "duration_h": 64.981152,
+      "co2_t": 192.233743,
+      "wave_risk_index": {
+        "wave_exceedance_count": 0,
+        "wave_risk_severity_sum": 0.0,
+        "max_wave_hs_m": null
+      },
+      "runtime_s": 14.2674
+    },
+    "violations_summary": {
+      "hard_violation_count": 44,
+      "soft_violation_count": 0,
+      "total_normalized_violation": 44.0,
+      "hard_codes": [
+        "MANDATORY_WEATHER_INVALID",
+        "WEATHER_TIME_OUT_OF_RANGE"
+      ],
       "soft_codes": []
     }
   }

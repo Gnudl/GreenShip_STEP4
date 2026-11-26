@@ -13,6 +13,52 @@ if str(SRC_DIR) not in sys.path:
 
 from adapter.route_adapter import PENALTY_BASE, RouteAdapter
 
+import numpy as np
+
+EVAL_DIR = SRC_DIR / "evaluator"
+if str(EVAL_DIR) not in sys.path:
+    sys.path.insert(0, str(EVAL_DIR))
+from map_domain import doc_cac_vong_da_giac, giao_voi_pham_vi  # noqa: E402
+from route_geometry import chia_diem_tren_tuyen  # noqa: E402
+
+VEC_VALID = [107.5, 20.2, 109.5, 15.0, 109.8, 12.0, 107.8, 10.2, 106.97, 10.34]
+VEC_LAND = [105.8, 19.0, 105.9, 17.5, 106.2, 15.5, 106.5, 13.5, 106.8, 11.5]
+_LAND_V = None
+
+
+def _land_vertices():
+    """Đỉnh đa giác đất liền Natural Earth trong khung 104-112E, 8-23N (xấp xỉ đường bờ)."""
+    global _LAND_V
+    if _LAND_V is None:
+        shp = ROOT_DIR / "data" / "land" / "ne_10m_land" / "ne_10m_land.shp"
+        rings = [r for r in doc_cac_vong_da_giac(shp) if giao_voi_pham_vi(r, 104.0, 112.0, 8.0, 23.0)]
+        v = np.array([pt for r in rings for pt in r], dtype=float)
+        _LAND_V = v[(v[:, 0] > 104) & (v[:, 0] < 112) & (v[:, 1] > 8) & (v[:, 1] < 23)]
+    return _LAND_V
+
+
+def _nm(a, b):
+    dx = (a[0] - b[0]) * np.cos(np.radians((a[1] + b[1]) / 2)) * 60.0
+    dy = (a[1] - b[1]) * 60.0
+    return float(np.hypot(dx, dy))
+
+
+def min_distance_to_land_nm(waypoints, exclude_nm=40.0):
+    """Khoảng cách nhỏ nhất (hải lý) từ các mẫu trên tuyến tới đỉnh đất liền gần nhất.
+
+    Bỏ các mẫu trong vòng exclude_nm quanh cảng đi và cảng đến vì hai đầu tuyến vốn gần bờ.
+    """
+    v = _land_vertices()
+    origin, dest = tuple(waypoints[0]), tuple(waypoints[-1])
+    best = 1e9
+    for lon, lat in chia_diem_tren_tuyen([tuple(w) for w in waypoints], 5.0):
+        if _nm((lon, lat), origin) < exclude_nm or _nm((lon, lat), dest) < exclude_nm:
+            continue
+        dx = (v[:, 0] - lon) * np.cos(np.radians(lat)) * 60.0
+        dy = (v[:, 1] - lat) * 60.0
+        best = min(best, float(np.sqrt(dx * dx + dy * dy).min()))
+    return best
+
 
 @pytest.fixture(scope="module")
 def adapter():
@@ -55,22 +101,20 @@ def test_case_2_land_crossing_route(adapter):
 
 
 def test_case_3_near_shore_route(adapter):
-    """Ca 3: Tuyến sát bờ (kiểm tra tính nhất quán khi đi sát đường bờ và đảo ven bờ)."""
-    vec_nearshore = [
-        107.0500, 20.1000,
-        106.9000, 18.2000,
-        108.1500, 16.2000,
-        109.2500, 13.8000,
-        107.2500, 10.3500,
-    ]
-    res = adapter.evaluate_vector(vec_nearshore, route_id="TC03_NEAR_SHORE", name="Near-shore boundary test")
-    # Dù khả thi hay cắt bán đảo nhỏ, hệ thống phải chạy hết pipeline nhất quán và khớp quy tắc
-    assert res["metrics"]["distance_nm"] is not None
-    if res["feasible"]:
-        assert res["adapter_fitness"] == res["metrics"]["fuel_t"]
-    else:
-        assert res["adapter_fitness"] >= PENALTY_BASE
-        assert res["violations_summary"]["hard_violation_count"] > 0
+    """Ca 3: Tuyến sát bờ nhưng không cắt đất.
+
+    Từ TC01, điểm 2 dịch sang tây 0,3 độ kinh và điểm 3 dịch 0,05 độ kinh để tuyến đi sát bờ
+    (cách đỉnh bờ gần nhất khoảng 1,2 NM). Mô hình không có vùng đệm an toàn quanh bờ, nên tuyến
+    này vẫn được coi là khả thi. Kết quả phải lấy từ evaluator: kiểm tra từng đoạn thẳng giữa hai
+    waypoint cho kết quả khác với evaluator vì evaluator lấy mẫu dọc cung đường tròn lớn.
+    """
+    vec_nearshore = [107.5, 20.2, 109.2, 15.0, 109.75, 12.0, 107.8, 10.2, 106.97, 10.34]
+    res = adapter.evaluate_vector(vec_nearshore, route_id="TC03_NEAR_SHORE", name="Near-shore route")
+    dist = min_distance_to_land_nm(res["waypoints"])
+    assert dist < 1.5, f"Tuyến chưa đủ sát bờ: {dist:.2f} NM"
+    assert "LAND_CROSSING" not in res["violations_summary"]["hard_codes"]
+    assert res["feasible"] is True
+    assert res["adapter_fitness"] == res["metrics"]["fuel_t"]
 
 
 def test_case_4_out_of_coverage_route(adapter):
@@ -91,7 +135,7 @@ def test_case_4_out_of_coverage_route(adapter):
 
 
 def test_case_5_missing_weather_data(adapter):
-    """Ca 5: Tuyến có dữ liệu thời tiết thiếu (không được thay bằng 0, phải báo MANDATORY_WEATHER_INVALID)."""
+    """Ca 5: Dữ liệu thời tiết thiếu, GIẢ LẬP bằng hàm trả về valid=False (không được thay bằng 0, phải báo MANDATORY_WEATHER_INVALID)."""
     def broken_weather(lat, lon, dt_utc):
         return {
             "valid": False,
@@ -135,11 +179,17 @@ def test_step5_r01_reduction_must_recheck(adapter):
     assert isinstance(res["feasible"], bool)
 
 
-def test_step6_offshore_mini_case():
+def test_step6_offshore_mini_case(adapter):
     """Bước 6: Mini-case ngoài khơi (110.2E, 15.0N -> 110.2E, 13.5N) để kiểm chứng adapter."""
+    # Dùng chung dữ liệu đã mở của fixture, không mở lại NetCDF lần hai (lần mở thứ hai từng gây crash).
     with RouteAdapter(
         origin=[110.2000, 15.0000],
         destination=[110.2000, 13.5000],
+        cfg=adapter.cfg,
+        ship=adapter.ship,
+        weather=adapter.weather,
+        land=adapter.land,
+        auto_load_resources=False,
     ) as mini_adp:
         vec_mini = [
             110.2000, 14.7000,
@@ -188,3 +238,27 @@ def test_early_rejection_flag(adapter):
     assert res_early["feasible"] is False
     assert res_early["early_rejected"] is True
     assert "LAND_CROSSING" in res_early["violations_summary"]["hard_codes"]
+
+
+def test_case_4b_time_coverage_exceeded(adapter):
+    """Ca 4b: Vượt coverage theo thời gian: xuất phát 13/10/2024 nên ETA vượt mốc dữ liệu 14/10/2024 23:00 UTC."""
+    with RouteAdapter(
+        cfg=adapter.cfg,
+        ship=adapter.ship,
+        weather=adapter.weather,
+        land=adapter.land,
+        auto_load_resources=False,
+    ) as late:
+        late.departure_utc = "2024-10-13T00:00:00Z"
+        res = late.evaluate_vector(VEC_VALID, route_id="TC04B_TIME_COVERAGE", name="ETA beyond data coverage")
+    assert res["feasible"] is False
+    assert "WEATHER_TIME_OUT_OF_RANGE" in res["violations_summary"]["hard_codes"]
+    assert res["adapter_fitness"] >= PENALTY_BASE
+
+
+def test_case_5b_real_missing_weather_inland_point(adapter):
+    """Ca 5b: Thiếu dữ liệu thời tiết THẬT: waypoint trong nội địa, xa ô biển hợp lệ hơn 30 NM."""
+    res = adapter.evaluate_vector(VEC_LAND, route_id="TC05B_REAL_MISSING_WEATHER", name="Inland waypoints")
+    assert res["feasible"] is False
+    assert "MANDATORY_WEATHER_INVALID" in res["violations_summary"]["hard_codes"]
+    assert res["adapter_fitness"] >= PENALTY_BASE
