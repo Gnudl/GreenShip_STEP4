@@ -1,6 +1,7 @@
 """STEP 4.5: tạo bảng, đồ thị, bản đồ từ log gốc (không nhập tay số liệu).
 
-Đầu vào : work/step_4_5/raw_logs/main/*.json, work/step_4_3/logs/r01_eval.json, data/routes/manual_routes.json
+Đầu vào : work/step_4_5/raw_logs/main_norm/*.json (và main/*.json để đối chiếu trước/sau chuẩn hóa),
+          work/step_4_3/logs/r01_eval.json, data/routes/manual_routes.json
 Đầu ra  : output/step_4_5/05_Preliminary_Results.csv, summary_stats.csv, summary_table.md,
           convergence.png, route_map.png, per_seed_logs/
 """
@@ -23,16 +24,17 @@ sys.path.insert(0, str(ROOT / "src" / "evaluator"))
 from map_domain import doc_cac_vong_da_giac, giao_voi_pham_vi  # noqa: E402
 from map_manual_routes import tao_cac_diem_ve_tuyen  # noqa: E402
 
-RAW = ROOT / "work" / "step_4_5" / "raw_logs" / "main"
+RAW = ROOT / "work" / "step_4_5" / "raw_logs" / "main_norm"
+RAW_UNNORM = ROOT / "work" / "step_4_5" / "raw_logs" / "main"
 OUT = ROOT / "output" / "step_4_5"
 ALGOS = ["COA", "RIME", "Hybrid_COA_RIME"]
 COLORS = {"COA": "#1565c0", "RIME": "#2e7d32", "Hybrid_COA_RIME": "#c62828"}
 MODES = ["informed", "random"]
 
 
-def load_runs():
+def load_runs(raw_dir=RAW):
     runs = []
-    for f in sorted(RAW.glob("*.json")):
+    for f in sorted(raw_dir.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         runs.append({"file": f, "summary": d["summary"], "rows": d["per_fe"]})
     return runs
@@ -76,6 +78,7 @@ def main():
         w = (b or {}).get("wave_risk_index") or {}
         per_run.append({
             "algorithm": s["algorithm"], "init_mode": s["init_mode"], "seed": s["seed"],
+            "normalized_space": s.get("normalized_space", False),
             "population_size": s["population_size"], "max_fe": s["max_fe"], "fe_used": s["fe_used"],
             "found_feasible": s["found_feasible"],
             "feasible_evaluations": s["feasible_evaluations"],
@@ -93,18 +96,14 @@ def main():
             "wave_exceedance_count": w.get("wave_exceedance_count", "") if b else "",
             "wave_max_hs_m": w.get("max_wave_hs_m", "") if b else "",
             "wave_risk_severity_sum": w.get("wave_risk_severity_sum", "") if b else "",
+            "hs_max_m": b.get("hs_max_m", "") if b and b.get("hs_max_m") is not None else "",
+            "hs_mean_m": b.get("hs_mean_m", "") if b and b.get("hs_mean_m") is not None else "",
+            "wave_samples_count": b.get("wave_samples_count", "") if b else "",
+            "bound_clip_ratio_fe21_100": s.get("bound_clip_ratio_fe21_100", ""),
+            "bound_clip_ratio_fe101_end": s.get("bound_clip_ratio_fe101_end", ""),
             "runtime_s": s["total_runtime_s"],
         })
     per_run.sort(key=lambda x: (MODES.index(x["init_mode"]), ALGOS.index(x["algorithm"]), x["seed"]))
-    ph = {}
-    phf = ROOT / "work" / "step_4_5" / "raw_logs" / "posthoc_wave_check.csv"
-    if phf.exists():
-        for rr in csv.DictReader(phf.open(encoding="utf-8")):
-            ph[rr["run"]] = rr
-    for x in per_run:
-        key = f"{x['init_mode']}_{x['algorithm']}_S{x['seed']}"
-        x["hs_max_m_posthoc"] = ph.get(key, {}).get("hs_max_m", "")
-        x["samples_hs_gt_2m_posthoc"] = ph.get(key, {}).get("samples_hs_gt_2m", "")
     with (OUT / "05_Preliminary_Results.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(per_run[0].keys()))
         w.writeheader()
@@ -136,11 +135,14 @@ def main():
         w.writerows(stat_rows)
 
     # ---- bảng Markdown sinh tự động ----
+    is_norm = bool(runs[0]["summary"].get("normalized_space", False))
+    space_note = "miền tìm kiếm chuẩn hóa [-1, 1]^10 (giải mã về tọa độ địa lý trong RouteAdapter)" if is_norm else "tọa độ địa lý gốc"
     L = ["# Bảng tổng hợp thăm dò STEP 4.5 (sinh tự động bởi `scripts/make_tables_step4_5.py`)", "",
          "> Thăm dò, chưa đủ để khẳng định ưu thế thống kê. Nhiên liệu, thời gian và CO₂ là **ước tính theo mô hình tàu đơn giản** "
          "(công suất và SFOC cố định, chưa hiệu chỉnh theo thời tiết), không phải số liệu vận hành.",
          "> Chỉ tính nhiên liệu, thời gian, CO₂ trên **nghiệm khả thi tốt nhất của từng lượt chạy**; không dùng số của tuyến lỗi.",
-         f"> Cấu hình: N = {runs[0]['summary']['population_size']}, {runs[0]['summary']['max_fe']} FE mỗi lượt, cùng quần thể khởi tạo cho cả ba thuật toán ở mỗi seed.",
+         f"> Cấu hình: N = {runs[0]['summary']['population_size']}, {runs[0]['summary']['max_fe']} FE mỗi lượt, {space_note}, cùng quần thể khởi tạo cho cả ba thuật toán ở mỗi seed.",
+         "> Phạm vi thời tiết: đánh giá trên một thời điểm khởi hành cố định (`departure_utc = 2024-10-10T00:00:00Z`, cửa sổ dữ liệu ERA5 10–14/10/2024); chưa khái quát cho mùa gió hoặc ngày khởi hành khác.",
          "> `informed`: một nửa quần thể là nhiễu quanh vector gồm 5 đỉnh lấy từ R01 (trùng tuyến TC01); `random`: toàn bộ ngẫu nhiên trong khung tìm kiếm.", "",
          f"Mốc R01 (log STEP 4.3): fuel {R01['fuel_t']} t, duration {R01['duration_h']} h, CO₂ {R01['co2_t']} t, distance {R01['distance_nm']} NM.", ""]
     inf = [x for x in per_run if x["init_mode"] == "informed"]
@@ -153,21 +155,28 @@ def main():
         if rt["route_id"] == "R01":
             r01_all = rt["waypoints"]
     n_shared = sum(1 for q in pairs if q in r01_all)
-    hs_vals = [float(x["hs_max_m_posthoc"]) for x in per_run if x["hs_max_m_posthoc"] != ""]
+    hs_vals = [float(x["hs_max_m"]) for x in per_run if x["hs_max_m"] != ""]
+    all_inf_seeds = sorted({x["seed"] for x in inf})
+    common = sorted(set.intersection(*[{x["seed"] for x in inf if x["algorithm"] == a and x["found_feasible"]} for a in ALGOS]))
+    balance_note = (
+        f"- **Tập seed cân bằng (`informed`):** Cả ba thuật toán đều có tuyến khả thi trên đủ {len(common)}/{len(all_inf_seeds)} seed {common}."
+        if len(common) == len(all_inf_seeds)
+        else f"- **Số seed không cân bằng (`informed`):** Tập seed chung mà cả ba thuật toán đều có tuyến khả thi là {common} ({len(common)}/{len(all_inf_seeds)}); xem bảng so sánh trên seed chung bên dưới."
+    )
     L += ["## Lưu ý khi đọc", "",
           "- **Fuel, CO₂** là *estimated fuel under a simplified ship model* (công suất và SFOC cố định). Không dùng để nói về tiết kiệm nhiên liệu do tránh sóng.",
           f"- **Khởi tạo `informed`:** {n_shared}/5 waypoint khởi tạo trùng nguyên văn đỉnh của R01 (R01 có {len(r01_all)} đỉnh), "
           f"nhiễu Gauss σ = {init_info['sigma_deg']}° trên cả 10 chiều, áp cho {int(init_info['informed_fraction'] * 100)}% quần thể; phần còn lại ngẫu nhiên. "
-          "Thuật toán vì vậy bắt đầu gần R01, nên phép so sánh với R01 (RQ3) không độc lập và không chứng tỏ thuật toán tự tìm ra hành lang hải trình.",
+          "Thuật toán vì vậy bắt đầu gần R01, nên phép so sánh với R01 (RQ3) không độc lập và không cho thấy thuật toán tự tìm ra hành lang hải trình từ đầu.",
           f"- **Khởi tạo `random`:** {sum(1 for x in rnd if x['found_feasible'])}/{len(rnd)} lượt có tuyến khả thi.",
-          ("- **Rủi ro sóng:** Hs tối đa dọc tuyến được đo lại bằng một lần đánh giá bổ sung cho nghiệm khả thi tốt nhất của mỗi lượt (ngoài ngân sách FE). "
-           f"Giá trị lớn nhất trong {len(hs_vals)} lượt là {max(hs_vals):.2f} m, nên không mẫu nào vượt 2 m; chỉ tiêu này chưa phân biệt được thuật toán."
-           if hs_vals else "- **Rủi ro sóng:** chưa có dữ liệu đo lại Hs."),
-          "- **Số seed không cân bằng:** RIME và Hybrid không có tuyến khả thi ở seed 100, nên trung bình theo thuật toán tính trên tập seed khác nhau; xem bảng so sánh trên seed chung bên dưới.",
-          "- **Tính đa dạng nghiệm khả thi:** " + "; ".join(
+          ("- **Rủi ro sóng:** Hs tối đa dọc tuyến được ghi trực tiếp từ evaluator cho nghiệm khả thi tốt nhất của mỗi lượt. "
+           f"Giá trị lớn nhất trong {len(hs_vals)} lượt khả thi là {max(hs_vals):.2f} m, không mẫu nào vượt ngưỡng 2 m; chỉ tiêu này chưa phân biệt được thuật toán."
+           if hs_vals else "- **Rủi ro sóng:** chưa có dữ liệu Hs."),
+          balance_note,
+          "- **Tính đa dạng nghiệm khả thi (`informed`):** " + "; ".join(
               f"{a}: TB {st.mean(x['distinct_feasible_vectors'] for x in inf if x['algorithm'] == a and x['found_feasible']):.1f} vector khả thi khác nhau, "
               f"lượt khả thi cuối TB tại FE {st.mean(x['last_feasible_fe'] for x in inf if x['algorithm'] == a and x['found_feasible']):.0f}"
-              for a in ALGOS) + ". Đây là quan sát từ log, chưa giải thích nguyên nhân.", ""]
+              for a in ALGOS) + ".", ""]
     for mode in MODES:
         rows_m = [x for x in stat_rows if x["init_mode"] == mode]
         if not rows_m:
@@ -207,7 +216,7 @@ def main():
         L.append(f"| {sd} | " + " | ".join(cells) + " |")
     L.append("")
     L += ["## Từng lượt chạy", "",
-          "| init | Thuật toán | Seed | Khả thi? | fuel_t | duration_h | co2_t | Lượt khả thi / FE | Khả thi trong quần thể đầu | FE khả thi đầu tiên | FE khả thi cuối | Vector khác nhau | Vector khả thi khác nhau | Hs tối đa dọc tuyến (m, đo lại) | Mẫu Hs > 2 m |",
+          "| init | Thuật toán | Seed | Khả thi? | fuel_t | duration_h | co2_t | Lượt khả thi / FE | Khả thi trong quần thể đầu | FE khả thi đầu tiên | FE khả thi cuối | Vector khác nhau | Vector khả thi khác nhau | Hs tối đa dọc tuyến (m) | Tỷ lệ kẹp biên (FE 101-300) |",
           "| :--- | :--- | ---: | :---: | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for x in per_run:
         L.append(f"| {x['init_mode']} | {x['algorithm']} | {x['seed']} | {'có' if x['found_feasible'] else 'không'} | "
@@ -215,7 +224,41 @@ def main():
                  f"{fmt(x['best_co2_t'] if x['best_co2_t'] != '' else None, 2)} | {x['feasible_evaluations']}/{x['fe_used']} | "
                  f"{x['feasible_in_initial_population']} | {x['first_feasible_fe']} | "
                  f"{x['last_feasible_fe']} | {x['distinct_vectors']} | {x['distinct_feasible_vectors']} | "
-                 f"{x['hs_max_m_posthoc']} | {x['samples_hs_gt_2m_posthoc']} |")
+                 f"{fmt(x['hs_max_m'] if x['hs_max_m'] != '' else None, 2)} | "
+                 f"{fmt(x['bound_clip_ratio_fe101_end'] if x['bound_clip_ratio_fe101_end'] != '' else None, 4)} |")
+
+    # ---- đối chiếu trước và sau chuẩn hóa (nếu có thư mục main/) ----
+    if RAW_UNNORM.exists() and is_norm:
+        u_runs = load_runs(RAW_UNNORM)
+        if u_runs:
+            comp_rows = []
+            L += ["", "## Đối chiếu trước và sau chuẩn hóa miền tìm kiếm (`informed`, 5 seed)", "",
+                  "So sánh trực tiếp giữa đợt chạy trên tọa độ địa lý gốc (`raw_logs/main`) và đợt chạy trên miền chuẩn hóa `[-1, 1]^10` (`raw_logs/main_norm`) cùng cấu hình (N = 20, 300 FE, cùng quần thể khởi tạo theo từng seed). "
+                  "Lưu ý mẫu số: với RIME và Hybrid_COA_RIME, trung bình `fuel_t` của đợt gốc tính trên 4 seed khả thi (seed 100 không có tuyến khả thi), trong khi đợt chuẩn hóa tính trên đủ 5 seed khả thi.", "",
+                  "| Thuật toán | Seed khả thi (gốc → chuẩn hóa) | Tỷ lệ lượt khả thi TB (gốc → chuẩn hóa) | fuel_t TB (gốc → chuẩn hóa) | Số lượt < R01 (gốc → chuẩn hóa) |",
+                  "| :--- | :---: | :---: | :---: | :---: |"]
+            for a in ALGOS:
+                ug = [r for r in u_runs if r["summary"]["algorithm"] == a and r["summary"]["init_mode"] == "informed"]
+                ng = [x for x in inf if x["algorithm"] == a]
+                uf = [best_feasible_row(r["rows"])["fuel_t"] for r in ug if r["summary"]["found_feasible"]]
+                nf = [x["best_fuel_t"] for x in ng if x["found_feasible"]]
+                ur = st.mean(r["summary"]["feasible_rate_over_evaluations"] for r in ug) if ug else 0.0
+                nr = st.mean(x["feasible_rate_over_evaluations"] for x in ng) if ng else 0.0
+                ub = sum(1 for v in uf if v < R01["fuel_t"])
+                nb = sum(1 for v in nf if v < R01["fuel_t"])
+                uf_m, nf_m = st.mean(uf), st.mean(nf)
+                comp_rows.append({
+                    "algorithm": a, "unnorm_feas_seeds": len(uf), "norm_feas_seeds": len(nf),
+                    "unnorm_mean_feas_rate": round(ur, 4), "norm_mean_feas_rate": round(nr, 4),
+                    "unnorm_fuel_mean": round(uf_m, 4), "norm_fuel_mean": round(nf_m, 4),
+                    "unnorm_below_R01": ub, "norm_below_R01": nb,
+                })
+                L.append(f"| {a} | {len(uf)}/{len(ug)} → {len(nf)}/{len(ng)} | {ur:.3f} → {nr:.3f} | "
+                         f"{uf_m:.2f} → {nf_m:.2f} | {ub} → {nb} |")
+            with (OUT / "comparison_norm_vs_unnorm.csv").open("w", newline="", encoding="utf-8") as fc:
+                wc = csv.DictWriter(fc, fieldnames=list(comp_rows[0].keys()))
+                wc.writeheader()
+                wc.writerows(comp_rows)
     (OUT / "summary_table.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
     # ---- đồ thị hội tụ (chỉ nhóm informed: nghiệm khả thi tốt nhất theo FE) ----
@@ -236,13 +279,15 @@ def main():
     for a in ALGOS:
         ax[0].plot([], [], color=COLORS[a], label=a)
     ax[0].axhline(R01["fuel_t"], color="k", ls="--", lw=1.0, label=f"R01 ({R01['fuel_t']} t)")
-    ax[0].set_ylim(57.5, 75)
     no_feas = [f"{x['algorithm']} seed {x['seed']}" for x in per_run if x["init_mode"] == "informed" and not x["found_feasible"]]
-    max_fuel = max(x["best_fuel_t"] for x in per_run if x["best_fuel_t"] != "")
-    ax[0].set_xlabel("FE\nKhông vẽ (không có tuyến khả thi): " + ", ".join(no_feas) + "\n"
-                     f"Trục y cắt ở 75 t; giá trị lớn nhất quan sát = {max_fuel:.1f} t", fontsize=8)
+    max_fuel_inf = max(x["best_fuel_t"] for x in inf if x["best_fuel_t"] != "")
+    y_top = max(68.0, round(max_fuel_inf + 2.0, 0))
+    ax[0].set_ylim(57.5, y_top)
+    nf_txt = ("Không vẽ (không có tuyến khả thi): " + ", ".join(no_feas)) if no_feas else "Tất cả 15 lượt informed đều có tuyến khả thi"
+    ax[0].set_xlabel(f"FE\n{nf_txt}\n"
+                     f"Trục y hiển thị đến {y_top:.0f} t; giá trị lớn nhất trong nhóm informed = {max_fuel_inf:.2f} t", fontsize=8)
     ax[0].set_ylabel("Fuel ước tính tốt nhất so far (t), chỉ nghiệm khả thi")
-    ax[0].set_title("Hội tụ (khởi tạo informed, mỗi đường là một seed)")
+    ax[0].set_title("Hội tụ (khởi tạo informed, miền chuẩn hóa [-1, 1]^10)" if is_norm else "Hội tụ (khởi tạo informed, mỗi đường là một seed)")
     ax[0].legend(fontsize=8)
     ax[0].grid(alpha=0.3)
     for a in ALGOS:
@@ -260,7 +305,7 @@ def main():
             ax[1].plot(range(1, n + 1), [st.mean(c[i] for c in curves) for i in range(n)], color=COLORS[a], label=a)
     ax[1].set_xlabel("FE")
     ax[1].set_ylabel("Số lượt đánh giá khả thi tích lũy (TB các seed)")
-    ax[1].set_title("Tích lũy lượt khả thi (informed), TB gồm cả seed không có tuyến khả thi", fontsize=9)
+    ax[1].set_title("Tích lũy lượt khả thi (informed, TB trên 5 seed)", fontsize=9)
     ax[1].legend(fontsize=8)
     ax[1].grid(alpha=0.3)
     plt.tight_layout()
@@ -311,11 +356,12 @@ def main():
         cand = [x for x in per_run if x["algorithm"] == a and x["init_mode"] == "informed" and x["best_fuel_t"] != ""]
         if cand:
             bx = min(cand, key=lambda x: x["best_fuel_t"])
-            notes.append(f"{a}: seed {bx['seed']}, {bx['feasible_in_initial_population']} cá thể khả thi trong quần thể đầu")
-    fig.text(0.5, 0.005, "Mỗi thuật toán lấy seed tốt nhất. " + "; ".join(notes), ha="center", fontsize=7.5)
+            notes.append(f"{a}: seed {bx['seed']} ({bx['feasible_in_initial_population']} khả thi ban đầu)")
+    fig.text(0.5, 0.008, "Mỗi thuật toán lấy seed tốt nhất (miền chuẩn hóa [-1, 1]^10).\n" + " | ".join(notes),
+             ha="center", va="bottom", fontsize=7.5)
     ax.legend(loc="lower left", fontsize=8, framealpha=0.92)
     ax.grid(alpha=0.3, ls=":")
-    plt.tight_layout()
+    plt.tight_layout(rect=[0, 0.035, 1, 1])
     plt.savefig(OUT / "route_map.png")
     plt.close(fig)
     print("OK: runs =", len(runs), "| outputs in", OUT)
