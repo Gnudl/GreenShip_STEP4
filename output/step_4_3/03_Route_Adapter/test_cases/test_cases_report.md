@@ -15,6 +15,6 @@
 | `TC07_MINI_OFFSHORE` | Mini-case ngoài khơi (Bước 6) | **True** | 90.72 | 6.85 | 7.21 | 21.32 | 0 mẫu | `6.85` | `Không có` |
 
 ## Nhận xét kỹ thuật
-1. **Kiểm chứng rút gọn R01 (Bước 5):** Ca `TC06_R01_NAIVE_5WP` chứng minh rằng khi rút tuyến R01 từ 9 xuống 5 waypoint trung gian bằng cách bỏ các điểm dẫn luồng vào vịnh Gành Rái, đoạn nối cuối cắt qua đất liền (`LAND_CROSSING`), khẳng định không được mặc nhiên coi tuyến rút gọn là hợp lệ nếu chưa kiểm tra lại toàn bộ đoạn nối mới.
-2. **Chính sách dữ liệu thời tiết thiếu (Bước 3):** Ca `TC05_MISSING_WEATHER` chứng minh khi thiếu dữ liệu ERA5/Copernicus, hệ thống trả về `MANDATORY_WEATHER_INVALID` và `feasible=False`, không bao giờ thay thế bằng giá trị 0.
-3. **Tuân thủ Feasibility-First (Bước 4):** Mọi nghiệm khả thi (`TC01_VALID`, `TC07_MINI_OFFSHORE`) đều có `adapter_fitness < 100`, nhỏ hơn tuyệt đối so với mọi nghiệm không khả thi (`>= 1,001,000`).
+1. **Kiểm chứng rút gọn R01 (Bước 5):** Trên ca `TC06_R01_NAIVE_5WP`, khi rút tuyến R01 từ 9 xuống 5 waypoint trung gian bằng cách bỏ các điểm dẫn luồng vào vịnh Gành Rái, đoạn nối cuối cắt qua đất liền (`LAND_CROSSING`). Kết quả này phù hợp với cảnh báo của Thầy là không mặc nhiên coi tuyến rút gọn là hợp lệ nếu chưa kiểm tra lại toàn bộ đoạn nối mới.
+2. **Chính sách dữ liệu thời tiết thiếu (Bước 3):** Trên ca `TC05_MISSING_WEATHER`, khi thiếu dữ liệu ERA5/Copernicus, hệ thống trả về `MANDATORY_WEATHER_INVALID` và `feasible=False`, không thay thế bằng giá trị 0 (trong ca thử này).
+3. **Tuân thủ Feasibility-First (Bước 4):** Mọi nghiệm khả thi (`TC01_VALID`, `TC07_MINI_OFFSHORE`) đều có `adapter_fitness < 100`, nhỏ hơn mọi nghiệm không khả thi trong 7 ca thử này (nhỏ nhất ở nhóm không khả thi là 1,001,100).

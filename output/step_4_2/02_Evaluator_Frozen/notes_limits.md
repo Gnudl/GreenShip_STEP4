@@ -23,7 +23,7 @@ Toàn bộ các tham số động lực học và kinh tế của tàu được 
 
 ## 2. Phạm vi dữ liệu và cấu hình kịch bản (`scenario.yaml`)
 
-* **Kịch bản chính:** Hải trình nội địa Hải Phòng (20.6667°N, 106.8333°E) $\to$ Cái Mép (10.5167°N, 107.0500°E).
+* **Kịch bản chính:** Hải trình nội địa Hải Phòng (20.6667°N, 106.8333°E) $\to$ Cái Mép (10.4200°N, 107.0800°E, theo `src/configs/scenario.yaml`).
 * **Mốc khởi hành:** `2024-10-10T00:00:00Z` (UTC).
 * **Phạm vi không gian (Bounding Box):** Vĩ độ $9.0^\circ\text{N} \to 22.0^\circ\text{N}$; Kinh độ $105.0^\circ\text{E} \to 111.0^\circ\text{E}$ (Khu vực Biển Đông ven bờ Việt Nam).
 * **Phạm vi thời gian dữ liệu:** `2024-10-10T00:00:00Z` đến `2024-10-14T23:00:00Z` (120 giờ bao phủ).
