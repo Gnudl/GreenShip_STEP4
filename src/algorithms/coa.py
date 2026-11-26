@@ -32,7 +32,7 @@ def foraging(X_i: np.ndarray, X_food: np.ndarray, C1: float, Q: float, rng: np.r
         return X_i + X_torn * (np.cos(angle) - np.sin(angle))
 
 def optimize_coa(objective: CountedObjective, bounds: List[Tuple[float, float]], 
-                 population_size: int = 20, max_fe: int = 3000, seed: int = 0):
+                 population_size: int = 20, max_fe: int = 3000, seed: int = 0, init_population=None):
     """
     Standard optimization interface for COA.
     Returns: (best_solution, best_fitness, history_fe, history_best)
@@ -44,6 +44,9 @@ def optimize_coa(objective: CountedObjective, bounds: List[Tuple[float, float]],
 
     # 1. Initialization
     X = lb + rng.uniform(0.0, 1.0, (population_size, dim)) * (ub - lb)
+    if init_population is not None:
+        # Quần thể khởi tạo do bên ngoài cung cấp (STEP 4.5); mặc định None giữ nguyên hành vi STEP 3.
+        X = np.clip(np.array(init_population, dtype=float), lb, ub)
     fitness = np.zeros(population_size)
     for i in range(population_size):
         if objective.fe >= max_fe:

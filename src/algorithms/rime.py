@@ -36,7 +36,7 @@ def hard_rime_puncture(new_Rime: np.ndarray, best_solution: np.ndarray,
     return new_Rime
 
 def optimize_rime(objective: CountedObjective, bounds: List[Tuple[float, float]], 
-                  population_size: int = 20, max_fe: int = 3000, seed: int = 0):
+                  population_size: int = 20, max_fe: int = 3000, seed: int = 0, init_population=None):
     """
     Standard optimization interface for RIME.
     Returns: (best_solution, best_fitness, history_fe, history_best)
@@ -48,6 +48,9 @@ def optimize_rime(objective: CountedObjective, bounds: List[Tuple[float, float]]
 
     # 1. Initialization
     Rime = lb + rng.uniform(0.0, 1.0, (population_size, dim)) * (ub - lb)
+    if init_population is not None:
+        # Quần thể khởi tạo do bên ngoài cung cấp (STEP 4.5); mặc định None giữ nguyên hành vi STEP 3.
+        Rime = np.clip(np.array(init_population, dtype=float), lb, ub)
     fitness = np.zeros(population_size)
     for i in range(population_size):
         if objective.fe >= max_fe:

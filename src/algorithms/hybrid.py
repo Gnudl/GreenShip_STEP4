@@ -23,6 +23,7 @@ def optimize_hybrid_coa_rime(
     max_fe: int = 3000,
     seed: int = 0,
     coa_ratio: float = 0.5,
+    init_population=None,
 ):
     """Giao diện tối ưu hóa chuẩn cho phiên bản lai COA-RIME tối thiểu.
 
@@ -40,6 +41,9 @@ def optimize_hybrid_coa_rime(
 
     # 1. Khởi tạo quần thể chung
     X = lb + rng.uniform(0.0, 1.0, (population_size, dim)) * (ub - lb)
+    if init_population is not None:
+        # Quần thể khởi tạo do bên ngoài cung cấp (STEP 4.5); mặc định None giữ nguyên hành vi STEP 3.
+        X = np.clip(np.array(init_population, dtype=float), lb, ub)
     fitness = np.full(population_size, float("inf"), dtype=float)
     for i in range(population_size):
         if objective.fe >= max_fe:
