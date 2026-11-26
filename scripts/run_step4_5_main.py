@@ -114,10 +114,10 @@ def main():
     a = ap.parse_args()
     algos = a.algos.split(",")
     jobs = []
-    for s in [int(x) for x in a.informed_seeds.split(",") if x]:
+    for s in [int(x) for x in a.informed_seeds.split(",") if x.strip().isdigit()]:
         for al in algos:
             jobs.append((al, s, "informed", a.max_fe, a.pop, a.out))
-    for s in [int(x) for x in a.random_seeds.split(",") if x]:
+    for s in [int(x) for x in a.random_seeds.split(",") if x.strip().isdigit()]:
         for al in algos:
             jobs.append((al, s, "random", a.max_fe, a.pop, a.out))
     print(f"jobs={len(jobs)} workers={a.workers} max_fe={a.max_fe} pop={a.pop} out={a.out}", flush=True)

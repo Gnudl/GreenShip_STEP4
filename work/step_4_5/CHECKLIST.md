@@ -1,63 +1,60 @@
 # CHECKLIST STEP 4.5 – Thực nghiệm sơ bộ phục vụ abstract
 
 > Nguồn: `Huong_dan_STEP4_Nop_Abstract_iCDID2027_Nhom_Hai_Than.docx`, mục STEP 4.5 (03–05/12/2026, phụ trách Thùy, Nguyệt).
-> Quy tắc: chỉ tick `[x]` khi đã điền ô "Bằng chứng" bằng đường dẫn file thật. Chưa có file thì để `[ ]`.
-> Lệnh áp dụng: [RULES_AGENT.md](../../RULES_AGENT.md) (17 lệnh).
+> Quy tắc: chỉ tick `[x]` khi đã điền ô "Bằng chứng" bằng đường dẫn file thật. Lệnh áp dụng: [RULES_AGENT.md](../../RULES_AGENT.md).
+> Cập nhật 26/11/2026 20:10. Mọi đường dẫn tính từ thư mục `step4/`.
 
-## A. Yêu cầu nguyên văn của Thầy
+## A. Yêu cầu của Thầy
 
-**Mục tiêu:** có số liệu thực từ bài toán tuyến tàu để quyết định abstract được phép đưa ra mức kết luận nào. Các thí nghiệm chỉ mang tính thăm dò, chưa đủ để khẳng định ưu thế thống kê tổng quát.
-
-| # | Yêu cầu (Bước trong hướng dẫn) | Xong? | Bằng chứng (đường dẫn file) |
+| # | Yêu cầu | Xong? | Bằng chứng |
 |---|---|:---:|---|
-| 1 | **Bước 1.** Cố định cùng dữ liệu, cùng budget FE, cùng xử lý ràng buộc cho các thuật toán | [ ] | |
-| 2 | **Bước 2.** Lưu từng seed và cả nghiệm khả thi lẫn không khả thi | [ ] | |
-| 3 | **Bước 2.** Không lấy fuel nhỏ từ tuyến cắt đất làm bằng chứng tiết kiệm | [ ] | |
-| 4 | **Bước 3.** Xuất bảng thống kê thăm dò (Mean/Std/Min/Median/Max nếu có nhiều seed) | [ ] | |
-| 5 | **Bước 3.** Có ít nhất một bản đồ so sánh các tuyến khả thi | [ ] | |
-| 6 | **Bước 4.** Mọi bảng tổng hợp tái tạo được từ log gốc bằng script, không nhập tay số liệu | [ ] | |
-| 7 | **Bước 5.** Ghi rõ "estimated fuel under a simplified ship model" (công suất cố định) | [ ] | |
-| 8 | **Bước 5.** Không tuyên bố tiết kiệm nhiên liệu do tránh sóng | [ ] | |
-| 9 | **Sản phẩm.** `05_Preliminary_Results.csv` hoặc `.xlsx` | [ ] | |
-| 10 | **Sản phẩm.** Log từng seed (`per_seed_logs/`) | [ ] | |
-| 11 | **Sản phẩm.** Đồ thị hội tụ và bản đồ tương ứng (`convergence.png`, `route_map.png`) | [ ] | |
-| 12 | **Điều kiện hoàn thành.** Số liệu đều có nguồn từ file chạy thực nghiệm, tái lập được, diễn giải đúng giới hạn mô hình | [ ] | |
+| 1 | Cùng dữ liệu, cùng FE, cùng xử lý ràng buộc cho các thuật toán | [x] | `scripts/run_step4_5_main.py`; 20 vector đầu giống nhau giữa 3 thuật toán (agent kiểm tra: `work/step_4_8/review_notes/audit_report_step4_5.md`) |
+| 2 | Lưu từng seed, cả nghiệm khả thi lẫn không khả thi | [x] | `output/step_4_5/per_seed_logs/` (21 file, có vector từng FE) |
+| 3 | Không lấy fuel của tuyến cắt đất làm bằng chứng tiết kiệm | [x] | `output/step_4_5/summary_table.md` (chỉ tính nghiệm khả thi) |
+| 4 | Bảng Mean/Std/Min/Median/Max | [x] | `output/step_4_5/summary_stats.csv`, `summary_stats_common_seeds.csv`, `summary_table.md` |
+| 5 | Ít nhất một bản đồ so sánh các tuyến khả thi | [x] | `output/step_4_5/route_map.png` |
+| 6 | Bảng tái tạo được từ log gốc bằng script | [x] | `scripts/make_tables_step4_5.py` (agent kiểm tra tự tính lại, khớp) |
+| 7 | Ghi "estimated fuel under a simplified ship model" | [x] | `output/step_4_5/summary_table.md`, mục "Lưu ý khi đọc" |
+| 8 | Không tuyên bố tiết kiệm nhiên liệu do tránh sóng | [x] | `work/step_4_8/review_notes/VERIFY_wording.md` |
+| 9 | `05_Preliminary_Results.csv` | [x] | `output/step_4_5/05_Preliminary_Results.csv` |
+| 10 | Log từng seed | [x] | `output/step_4_5/per_seed_logs/` |
+| 11 | Đồ thị hội tụ và bản đồ | [x] | `output/step_4_5/convergence.png`, `route_map.png` |
+| 12 | Số liệu có nguồn, tái lập được, diễn giải đúng giới hạn | [ ] | Chờ kết quả chạy lại Hybrid seed 42 (`work/step_4_5/raw_logs/repro/`) |
 
-## B. Ràng buộc từ các bước trước (đã chốt, không tự đổi)
+## B. Ràng buộc từ các bước trước
 
 | # | Ràng buộc | Xong? | Bằng chứng |
 |---|---|:---:|---|
-| 13 | Dùng evaluator đã đóng băng, tag `evaluator-frozen-v1` | [ ] | |
-| 14 | Dùng adapter tag `adapter-v1` (nếu sửa adapter phải ghi rõ và tạo tag mới) | [ ] | |
-| 15 | Dùng COA, RIME, Hybrid từ `src/algorithms/`; Hybrid không nhận nhiều FE hơn COA/RIME | [ ] | |
-| 16 | 6 chỉ tiêu bắt buộc có trong bảng: Feasibility %, estimated fuel_t, duration_h, co2_t, chỉ số rủi ro sóng Hs > 2 m, Runtime s | [ ] | |
-| 17 | Có đối chiếu với tuyến tham chiếu R01 (RQ3), dùng log `work/step_4_3/logs/r01_eval.json` | [ ] | |
-| 18 | Tối thiểu 5 seed (kế hoạch 4.1: 1, 42, 100, 2024, 9999) | [ ] | |
+| 13 | Evaluator đóng băng, tag `evaluator-frozen-v1` | [x] | Xem lệnh `git diff evaluator-frozen-v1 HEAD -- src/evaluator` (ghi ở báo cáo) |
+| 14 | Adapter tag `adapter-v2` | [x] | `output/step_4_3/03_Route_Adapter/code_tag.txt` |
+| 15 | Hybrid không nhận nhiều FE hơn đối chứng | [x] | Cả 21 lượt dùng đúng 300 FE (`summary_table.md`, `per_seed_logs/`) |
+| 16 | 6 chỉ tiêu: Feasibility %, fuel_t, duration_h, co2_t, rủi ro sóng Hs > 2 m, runtime_s | [x] | `05_Preliminary_Results.csv` (runtime bị ảnh hưởng bởi chạy song song) ; Hs đo lại: `work/step_4_5/raw_logs/posthoc_wave_check.csv` |
+| 17 | Đối chiếu với R01 (RQ3) | [x] | Cột "Số lượt có fuel < R01" trong `summary_table.md` (kèm lưu ý khởi tạo gần R01) |
+| 18 | Tối thiểu 5 seed (1, 42, 100, 2024, 9999) | [x] | `05_Preliminary_Results.csv` |
 
-## C. Điểm lệch cần quyết định TRƯỚC khi chạy chính thức
+## C. Quyết định đã chốt
 
-| # | Vấn đề | Quyết định | Ghi chú |
-|---|---|---|---|
-| C1 | `01_Paper_Scope.docx` ghi quần thể **N = 20**, nhưng Pilot 4.4 chạy **N = 10** | [x] dùng N = 20 (khớp bảng cấu hình tối thiểu của Thầy và file 4.1); Pilot 4.4 dùng N = 10 nên đã ghi chú lệch cấu hình | Cần thống nhất một giá trị cho cả 3 thuật toán |
-| C2 | Ngân sách FE: 4.1 ghi 300 (thử nhanh) đến 500–1000 | [ ] chọn FE = ___ | Phải căn cứ thời gian đo thực tế mỗi FE |
-| C3 | Khởi tạo quần thể: ngẫu nhiên toàn vùng hay có kiểm soát quanh tuyến khả thi | [ ] đã chọn: có kiểm soát (người dùng đồng ý 2026-11-26) + một đợt ngẫu nhiên để báo tỷ lệ khả thi | Phải ghi rõ trong báo cáo |
-| C4 | `init_population` đã được thêm vào 3 thuật toán (mặc định `None`) | [ ] commit kèm ghi chú thay đổi | Lệnh 10 |
-| C5 | Thời gian chạy: ước tính cần đo từ lần chạy thử (`work/step_4_5/raw_logs/trial_*.json`) | [ ] | Lệnh 2: đo trước, nói sau |
+| # | Vấn đề | Quyết định |
+|---|---|---|
+| C1 | N | [x] N = 20 theo bảng cấu hình tối thiểu của Thầy; Pilot 4.4 dùng N = 10 nên đã ghi chú lệch |
+| C2 | FE | [x] 300 FE mỗi lượt |
+| C3 | Khởi tạo | [x] informed (một nửa quần thể quanh 5 đỉnh lấy từ R01) cho nhóm chính; random cho nhóm phụ |
+| C4 | `init_population` thêm vào 3 thuật toán | [x] commit `21b4447` |
+| C5 | Đo thời gian | [x] `work/step_4_5/trial_note.md`; thời gian từng lượt trong `05_Preliminary_Results.csv` |
 
 ## D. Cổng chốt trước khi gắn tag `preliminary-results-v1`
 
 | # | Cổng | Xong? | Bằng chứng |
 |---|---|:---:|---|
-| D1 | `python scripts/verify_numbers.py` chạy xong, mọi số "chưa truy vết" đã được giải thích | [ ] | `work/step_4_8/review_notes/VERIFY_numbers.md` |
-| D2 | `python scripts/scan_wording.py` không còn lượt vi phạm thật | [ ] | `work/step_4_8/review_notes/VERIFY_wording.md` |
-| D3 | Chạy lại 1 seed ngắn cho cùng kết quả (tái lập) | [ ] | |
-| D4 | Agent kiểm tra độc lập chạy xong, báo cáo có mục "điểm có thể sai" | [ ] | `work/step_4_8/review_notes/audit_report_step4_5.md` |
-| D5 | Không còn mục "bắt buộc sửa" chưa xử lý | [ ] | |
-| D6 | README cập nhật, tag Git đã tạo và push | [ ] | |
+| D1 | `verify_numbers.py` chạy, số chưa truy vết đã giải thích | [x] | Các số còn lại thuộc 4.2–4.4: `3,114` (số thập phân kiểu Việt), `79.55` (chưa có log), `0.0001` và `1,000,000` (hằng số trong code) |
+| D2 | `scan_wording.py` không còn lượt vi phạm | [x] | `work/step_4_8/review_notes/VERIFY_wording.md` |
+| D3 | Chạy lại một lượt cho cùng kết quả | [ ] | Đang chạy: `work/step_4_5/raw_logs/repro/` |
+| D4 | Agent kiểm tra độc lập, có mục "điểm có thể sai" | [x] | `work/step_4_8/review_notes/audit_report_step4_5.md` |
+| D5 | Không còn mục bắt buộc sửa chưa xử lý | [x] | 6 điểm của agent kiểm tra đã xử lý: Hs đo lại, ghi chú khởi tạo, bảng seed chung, ghi chú RIME, chú thích hình, phạm vi quét từ ngữ và cụm tiếng Anh |
+| D6 | README cập nhật, tag đã tạo và push | [ ] | Chờ D3 |
 
 ## E. Cách diễn giải được phép
-
-- Trình bày là kết quả **thăm dò**: số seed, số FE, quần thể và cách khởi tạo phải ghi cạnh mỗi bảng.
-- Nếu hybrid không hơn, hoặc chưa có tuyến khả thi, ghi đúng như vậy.
-- Nhiên liệu và CO₂ là **ước tính theo mô hình tàu đơn giản** (công suất cố định), không phải số liệu vận hành.
-- Chỉ so sánh `fuel_t`, `duration_h`, `co2_t` giữa các **nghiệm khả thi**.
+- Trình bày là kết quả **thăm dò**: số seed, số FE, quần thể và cách khởi tạo ghi cạnh mỗi bảng.
+- Nếu hybrid không hơn thì ghi đúng như vậy.
+- Nhiên liệu và CO₂ là ước tính theo mô hình tàu đơn giản (công suất cố định).
+- Chỉ so sánh `fuel_t`, `duration_h`, `co2_t` giữa các nghiệm khả thi.

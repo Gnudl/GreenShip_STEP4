@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_GLOBS = ["output/**/*.md", "output/**/*.docx", "README.md"]
+REPORT_GLOBS = ["output/**/*.md", "output/**/*.docx", "README.md", "STATUS.md", "work/step_4_5/*.md"]
 BANNED = {
     "khẳng định mạnh": r"chứng minh|chắc chắn|tuyệt đối|luôn luôn|hoàn toàn|ưu việt|vượt trội|100\s*%",
     "tính mới tuyệt đối": r"chưa từng|chưa có (?:bất kỳ )?công trình|lần đầu tiên|first time|novel",
