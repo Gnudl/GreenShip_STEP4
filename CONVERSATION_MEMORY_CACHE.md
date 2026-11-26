@@ -23,6 +23,7 @@
    - Không gọi tránh đất liền là tránh cạn (vì thiếu độ sâu bathymetry).
    - Không gọi ngưỡng sóng 2m là vận hành thực tế (chỉ là ngưỡng rủi ro giả định).
 4. **Tự chủ tri thức khoa học:** Không sao chép nguyên văn suy diễn của AI.
+5. **Thận trọng ngôn ngữ khoa học (Không khẳng định khi chưa chứng minh):** Tuyệt đối không dùng các từ ngữ mang tính xác định tuyệt đối hoặc khẳng định chắc chắn (như *"chứng minh được"*, *"chắc chắn"*, *"tuyệt đối"*, *"luôn luôn"*, *"sẽ giảm còn..."*, *"ưu việt hơn"*) khi chưa có kết quả thực nghiệm hoặc kiểm định thống kê trực tiếp; thay bằng ngôn ngữ ước tính/thăm dò có kiểm soát (*"trong phạm vi ca thử"*, *"dự kiến"*, *"cần đo kiểm thực tế"*).
 
 ---
 
