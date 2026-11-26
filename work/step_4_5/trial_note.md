@@ -15,3 +15,27 @@ Nguồn số liệu: `raw_logs/trial_Hybrid_COA_RIME_S42_FE100.json` và `.csv` 
 
 ## Giới hạn
 Chỉ 1 thuật toán, 1 seed, 100 FE, N = 10. Không dùng để so sánh thuật toán.
+
+---
+
+# Lần chạy thử thứ hai: so sánh N = 20 và N = 10 (Hybrid_COA_RIME, seed 42, 300 FE)
+
+Nguồn: `raw_logs/trial_Hybrid_COA_RIME_S42_FE300_N20.json|csv` và `raw_logs/trial_Hybrid_COA_RIME_S42_FE300_N10.json|csv`. Hai tiến trình chạy song song, cùng khởi tạo một nửa quần thể quanh tuyến TC01.
+
+| Chỉ số | N = 20 | N = 10 |
+| --- | ---: | ---: |
+| FE đã dùng | 300 | 300 |
+| Lượt đánh giá khả thi | 39 (13%) | 54 (18%) |
+| Fitness khả thi tốt nhất (t, ước tính theo mô hình tàu đơn giản) | 60,9993 | 61,0100 |
+| Tổng thời gian (s) | 2.677 | 3.014 |
+| Trung bình mỗi FE (s) | 8,9 | 10,0 |
+
+## Quan sát (1 thuật toán, 1 seed)
+- Hai cấu hình cho fitness tốt nhất gần như bằng nhau (chênh khoảng 0,01 t). Với một seed thì chưa thể nói N nào tốt hơn.
+- Cả hai đều **cao hơn** R01 (59,55 t) và TC01 (59,34 t). Trong các lần chạy này, thuật toán chưa tìm được tuyến khả thi tốt hơn tuyến tham chiếu.
+- Tỷ lệ khả thi tính trên lượt đánh giá, có lượt trùng vector, nên không phải tỷ lệ nghiệm khác nhau.
+- N = 20: FE 90 mất 433 s trong khi các lượt tương tự mất khoảng 20 s; chưa rõ nguyên nhân. Số đo thời gian của lần chạy này bị lệch bởi lượt đó.
+- Hai tiến trình song song chậm hơn lần chạy đơn (8,4 s/FE ở lần 100 FE), nhưng chưa tách được ảnh hưởng của song song và của N.
+
+## Quyết định
+Dùng N = 20 theo bảng cấu hình tối thiểu của Thầy. Không có dấu hiệu từ hai lần chạy này cho thấy N = 20 gây vấn đề.
