@@ -12,7 +12,8 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 | 4.3 | Bộ chuyển vector thành tuyến (adapter) | Xong, tag `adapter-v2`, đã bổ sung tùy chọn chuẩn hóa `[-1, 1]^10` (5/5 test đạt) |
 | 4.4 | Chạy thử COA, RIME, Hybrid | Xong, tag `hybrid-pilot-v1` |
 | **4.5** | **Thực nghiệm sơ bộ (miền chuẩn hóa `[-1, 1]^10`)** | **Xong: đủ 21/21 lượt, bảng, hình, kiểm toán độc lập đạt chuẩn, tag `preliminary-results-v2`** |
-| 4.6–4.9 | Quyết định hướng bài, viết và nộp abstract | Sẵn sàng sang 4.6 |
+| **4.6** | **Phân tích kết quả & Khóa phương án Abstract** | **Xong: chọn Phương án A (`05b_Paper_Decision_Memo.docx`, 1 trang, kiểm toán PASS)** |
+| 4.7–4.9 | Viết, rà soát và nộp Abstract iCDID 2027 | Sẵn sàng sang 4.7 |
 
 ## 2. Kết quả 4.5 bản chuẩn hóa `[-1, 1]^10` (N = 20, 300 FE, `departure_utc = 2024-10-10T00:00:00Z`)
 - Khởi tạo `informed` (5 seed: `1, 42, 100, 2024, 9999`): cả 3 thuật toán đều đạt **5/5 seed có tuyến khả thi** (không còn lỗi kẹp biên như đợt gốc `preliminary-results-v1` ở seed 100).
@@ -32,7 +33,7 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 6. Thời gian chạy bị ảnh hưởng bởi chạy song song 3–6 luồng và số lượt khả thi khác nhau giữa các thuật toán, không dùng làm mốc tốc độ tính toán độc lập.
 
 ## 4. Việc tiếp theo
-1. Sang **STEP 4.6**: lập `05b_Paper_Decision_Memo.docx` chốt hướng bài báo (kết hợp đóng góp khung chuẩn hóa `[-1, 1]^10` và kết quả thăm dò tích cực của Hybrid COA-RIME).
+1. Sang **STEP 4.7**: soạn thảo bản nháp Abstract tiếng Anh 200–250 từ + 3–5 keywords A–Z (`output/step_4_7/06_Abstract_Draft_v1.docx`) bám sát khung đã khóa trong `05b_Paper_Decision_Memo.docx`.
 
 ## 5. Cần bạn làm gì
-Xác nhận chuyển sang STEP 4.6 để chốt phương án viết Abstract nộp iCDID 2027.
+Xem qua bản quyết định 1 trang `output/step_4_6/05b_Paper_Decision_Memo.docx` và xác nhận chuyển sang **STEP 4.7**.

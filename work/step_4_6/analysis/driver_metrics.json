@@ -1,0 +1,22 @@
+{
+  "speed_through_water_kn": 12.0,
+  "fuel_rate_t_per_h": 0.95,
+  "pearson_r_dist_fuel_informed": 0.977,
+  "best_hybrid_run": {
+    "init_mode": "informed",
+    "algorithm": "Hybrid_COA_RIME",
+    "seed": "9999",
+    "distance_nm": 769.7944,
+    "duration_h": 61.3565,
+    "fuel_t": 58.2887,
+    "sog_kn": 12.5463,
+    "curr_along_kn": 0.5463,
+    "still_fuel_t": 60.9421,
+    "current_fuel_effect_t": -2.6534,
+    "delta_fuel_vs_R01_t": -1.2659,
+    "delta_fuel_distance_t": -0.7765,
+    "delta_fuel_current_t": -0.4894,
+    "hs_max_m": "1.231",
+    "wave_exceedance_count": "0"
+  }
+}
