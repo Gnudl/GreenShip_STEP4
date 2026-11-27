@@ -1,7 +1,7 @@
 # VERIFY: đối chiếu số liệu
 
 - File nguồn quét: 99
-- Số liệu kiểm: 525
+- Số liệu kiểm: 517
 - Chưa truy vết được: 3 (cần người kiểm xem tay; có thể là số suy ra hoặc số tham khảo)
 
 | File | Dòng | Số | Ngữ cảnh |
