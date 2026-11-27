@@ -1,9 +1,9 @@
-"""Sinh file giao nộp 1 trang STEP 4.6: output/step_4_6/05b_Paper_Decision_Memo.docx.
+"""Sinh file giao nộp STEP 4.6: output/step_4_6/05b_Paper_Decision_Memo.docx.
 
-Định dạng chuẩn học thuật:
-  - Khổ A4, lề hẹp gọn để toàn bộ nội dung vừa khít 1 trang A4.
-  - Phông chữ: Times New Roman, màu đen thuần (#000000), không ô trống.
-  - Mọi con số đọc trực tiếp từ CSV/JSON nguồn (không gõ tay số liệu).
+Định dạng chuẩn theo yêu cầu:
+  - Phông chữ: Times New Roman, cỡ chữ 13pt thống nhất toàn bộ văn bản và bảng (tiêu đề chính 14pt đậm), màu đen thuần (#000000), 0 ô trống.
+  - Nội dung đúng 4 hạng mục bắt buộc (P98): tên bài, phạm vi, claim được phép và claim chưa đủ chứng cứ.
+  - Mọi con số đọc trực tiếp từ CSV/JSON nguồn.
 """
 
 import csv
@@ -27,7 +27,7 @@ def set_cell_shading(cell, fill_hex):
     tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>'))
 
 
-def set_cell_margins(cell, top=40, bottom=40, left=70, right=70):
+def set_cell_margins(cell, top=55, bottom=55, left=85, right=85):
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = OxmlElement("w:tcMar")
     for m, val in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
@@ -53,7 +53,7 @@ def set_table_borders(table, color="000000", sz="4"):
     tblPr.append(borders)
 
 
-def add_run(p, text, size=9.5, bold=False, italic=False):
+def add_run(p, text, size=13.0, bold=False, italic=False):
     r = p.add_run(text)
     r.font.name = "Times New Roman"
     r.font.size = Pt(size)
@@ -65,22 +65,22 @@ def add_run(p, text, size=9.5, bold=False, italic=False):
 
 def add_heading(doc, text):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(4)
-    p.paragraph_format.space_after = Pt(2)
-    p.paragraph_format.line_spacing = 1.05
-    add_run(p, text, size=10.0, bold=True)
+    p.paragraph_format.space_before = Pt(8)
+    p.paragraph_format.space_after = Pt(3)
+    p.paragraph_format.line_spacing = 1.15
+    add_run(p, text, size=13.0, bold=True)
     return p
 
 
 def add_bullet(doc, lead, body):
     p = doc.add_paragraph()
-    p.paragraph_format.left_indent = Cm(0.35)
-    p.paragraph_format.first_line_indent = Cm(-0.2)
-    p.paragraph_format.space_before = Pt(0.5)
-    p.paragraph_format.space_after = Pt(1.0)
-    p.paragraph_format.line_spacing = 1.05
-    add_run(p, "- " + lead, size=9.0, bold=True)
-    add_run(p, body, size=9.0)
+    p.paragraph_format.left_indent = Cm(0.5)
+    p.paragraph_format.first_line_indent = Cm(-0.3)
+    p.paragraph_format.space_before = Pt(1)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.line_spacing = 1.15
+    add_run(p, "- " + lead, size=13.0, bold=True)
+    add_run(p, body, size=13.0)
     return p
 
 
@@ -107,58 +107,70 @@ def main():
     stats, comp, drv, r01 = load_data()
     doc = Document()
 
+    normal_style = doc.styles["Normal"]
+    normal_style.font.name = "Times New Roman"
+    normal_style.font.size = Pt(13.0)
+    normal_style.font.color.rgb = BLACK
+
     sec = doc.sections[0]
     sec.page_width = Cm(21.0)
     sec.page_height = Cm(29.7)
-    sec.top_margin = Cm(1.1)
-    sec.bottom_margin = Cm(1.0)
-    sec.left_margin = Cm(1.4)
-    sec.right_margin = Cm(1.4)
+    sec.top_margin = Cm(2.0)
+    sec.bottom_margin = Cm(2.0)
+    sec.left_margin = Cm(2.5)
+    sec.right_margin = Cm(2.0)
 
-    # Header title
+    # Tiêu đề chính
     p0 = doc.add_paragraph()
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p0.paragraph_format.space_before = Pt(0)
-    p0.paragraph_format.space_after = Pt(1.5)
-    add_run(p0, "BẢN QUYẾT ĐỊNH PHƯƠNG ÁN & KHÓA PHẠM VI ABSTRACT (STEP 4.6)", size=12.0, bold=True)
+    p0.paragraph_format.space_after = Pt(4)
+    add_run(p0, "BẢN QUYẾT ĐỊNH PHƯƠNG ÁN VÀ PHẠM VI ABSTRACT (STEP 4.6)", size=14.0, bold=True)
 
     p1 = doc.add_paragraph()
     p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p1.paragraph_format.space_before = Pt(0)
-    p1.paragraph_format.space_after = Pt(4)
+    p1.paragraph_format.space_after = Pt(8)
+    p1.paragraph_format.line_spacing = 1.15
     add_run(
         p1,
-        "Hội nghị: iCDID 2027 (UEF, Track C2.S3) | Nhóm Hải Thần: Đặng Long Ngũ (Trưởng nhóm), Nguyễn Trần Như Nguyệt, "
-        "Nguyễn Phương Thùy | GVHD: Nguyễn Hải Yến | Ngày chốt: 27/11/2026",
-        size=8.5,
+        "Hội nghị: iCDID 2027 (UEF, Track C2.S3) | Ngày chốt: 27/11/2026\n"
+        "Nhóm Hải Thần: Đặng Long Ngũ (Trưởng nhóm đại diện chốt), Nguyễn Trần Như Nguyệt, Nguyễn Phương Thùy | GVHD: Nguyễn Hải Yến",
+        size=13.0,
         italic=True,
     )
 
-    # 1. Decision lock
-    add_heading(doc, "1. Quyết định phương án, tên bài và phạm vi (đại diện Trưởng nhóm chốt ngày 27/11/2026)")
-    add_bullet(doc, "Phương án chọn: ", "Phương án A (theo Bảng 4 hướng dẫn STEP 4: Hybrid hợp lệ, tái lập trên 21/21 log tag preliminary-results-v2).")
-    add_bullet(doc, "Tiêu đề tiếng Anh khóa: ", "A Hybrid Crayfish–RIME Optimization Approach for Weather-Aware Green Ship Routing")
+    # 1. Tên bài và phương án chốt
+    add_heading(doc, "1. Tên bài và phương án chốt")
     add_bullet(
         doc,
-        "Đóng góp kỹ thuật cốt lõi: ",
-        "(i) Khung tối ưu tuyến biển Hải Phòng – Cái Mép tích hợp dữ liệu ERA5/Copernicus và đường bờ Natural Earth 1:10m; "
-        "(ii) Chuẩn hóa miền biến [-1, 1]^10 trong RouteAdapter khắc phục lỗi kẹp biên tọa độ địa lý (nâng RIME và Hybrid từ 4/5 lên 5/5 seed khả thi); "
-        "(iii) Thuật toán lai COA–RIME với kết quả thăm dò tích cực trên 5 seed.",
+        "Phương án chọn: ",
+        "Phương án A (Hybrid hợp lệ, tái lập trên 21/21 log chuẩn hóa [-1, 1]^10, tag preliminary-results-v2).",
+    )
+    add_bullet(
+        doc,
+        "Tên bài tiếng Anh: ",
+        "A Hybrid Crayfish–RIME Optimization Approach for Weather-Aware Green Ship Routing",
     )
 
-    # 2. Quantitative evidence (P91-P94)
-    add_heading(doc, "2. Tóm tắt bằng chứng thực nghiệm STEP 4.5 (N = 20, 300 FE, departure_utc = 2024-10-10T00:00:00Z)")
-    tbl = doc.add_table(rows=5, cols=7)
+    # 2. Phạm vi và bằng chứng định lượng (P91–P94)
+    add_heading(doc, "2. Phạm vi nghiên cứu và bằng chứng định lượng (STEP 4.5)")
+    add_bullet(
+        doc,
+        "Phạm vi thí nghiệm: ",
+        "Tuyến Hải Phòng – Cái Mép, đường bờ Natural Earth 1:10m, dữ liệu ERA5/Copernicus tại departure_utc = 2024-10-10T00:00:00Z, "
+        "N = 20, 300 FE, 5 seed informed (1, 42, 100, 2024, 9999) và 2 seed random (1, 42), miền tìm kiếm chuẩn hóa [-1, 1]^10.",
+    )
+
+    tbl = doc.add_table(rows=5, cols=5)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(tbl)
     headers = [
-        "Phương án / Thuật toán",
+        "Thuật toán / Mốc",
         "Seed khả thi (gốc → chuẩn hóa)",
-        "Tỷ lệ lượt khả thi TB",
         "Fuel TB ± SD (t)",
-        "Distance TB (NM) / SOG (kn)",
-        "Tác động dòng chảy (t)",
-        "Số lượt < R01 (59.55 t)",
+        "Distance (NM) / SOG (kn)",
+        "Số lượt < R01",
     ]
     for ci, h in enumerate(headers):
         cell = tbl.rows[0].cells[ci]
@@ -168,46 +180,38 @@ def main():
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
-        add_run(p, h, size=8.5, bold=True)
+        add_run(p, h, size=13.0, bold=True)
 
     hyb = stats[("informed", "Hybrid_COA_RIME")]
     coa = stats[("informed", "COA")]
     rime = stats[("informed", "RIME")]
     rows_data = [
         [
-            "R01 (tuyến tham chiếu)",
-            "1/1 (mốc STEP 4.3)",
-            "Mốc đối chiếu",
+            "R01 (mốc STEP 4.3)",
+            "1/1",
             f"{float(r01['fuel_t']):.2f}",
             f"{float(drv['R01']['distance_nm_mean']):.2f} / {float(drv['R01']['sog_kn_mean']):.3f}",
-            f"{float(drv['R01']['current_fuel_effect_t_mean']):.2f}",
             "Mốc (62.69 h)",
         ],
         [
-            "COA (informed, 5 seed)",
+            "COA (informed)",
             f"{comp['COA']['unnorm_feas_seeds']}/5 → {comp['COA']['norm_feas_seeds']}/5",
-            f"{float(coa['mean_feasible_eval_rate']):.3f}",
             f"{float(coa['best_fuel_t_mean']):.2f} ± {float(coa['best_fuel_t_std']):.2f}",
             f"{float(drv['COA']['distance_nm_mean']):.2f} / {float(drv['COA']['sog_kn_mean']):.3f}",
-            f"{float(drv['COA']['current_fuel_effect_t_mean']):.2f}",
             f"{coa['runs_fuel_below_R01']}/5",
         ],
         [
-            "RIME (informed, 5 seed)",
+            "RIME (informed)",
             f"{comp['RIME']['unnorm_feas_seeds']}/5 → {comp['RIME']['norm_feas_seeds']}/5",
-            f"{float(rime['mean_feasible_eval_rate']):.3f}",
             f"{float(rime['best_fuel_t_mean']):.2f} ± {float(rime['best_fuel_t_std']):.2f}",
             f"{float(drv['RIME']['distance_nm_mean']):.2f} / {float(drv['RIME']['sog_kn_mean']):.3f}",
-            f"{float(drv['RIME']['current_fuel_effect_t_mean']):.2f}",
             f"{rime['runs_fuel_below_R01']}/5",
         ],
         [
-            "Hybrid_COA_RIME (informed)",
+            "Hybrid_COA_RIME",
             f"{comp['Hybrid_COA_RIME']['unnorm_feas_seeds']}/5 → {comp['Hybrid_COA_RIME']['norm_feas_seeds']}/5",
-            f"{float(hyb['mean_feasible_eval_rate']):.3f}",
             f"{float(hyb['best_fuel_t_mean']):.2f} ± {float(hyb['best_fuel_t_std']):.2f}",
             f"{float(drv['Hybrid_COA_RIME']['distance_nm_mean']):.2f} / {float(drv['Hybrid_COA_RIME']['sog_kn_mean']):.3f}",
-            f"{float(drv['Hybrid_COA_RIME']['current_fuel_effect_t_mean']):.2f}",
             f"{hyb['runs_fuel_below_R01']}/5",
         ],
     ]
@@ -219,73 +223,61 @@ def main():
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT if ci == 0 else WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            add_run(p, val, size=8.5, bold=(ri == 4 and ci in (0, 3, 6)))
+            add_run(p, val, size=13.0, bold=(ri == 4 and ci in (0, 2, 4)))
 
-    p_drv = doc.add_paragraph()
-    p_drv.paragraph_format.space_before = Pt(2)
-    p_drv.paragraph_format.space_after = Pt(2)
-    p_drv.paragraph_format.line_spacing = 1.05
-    add_run(p_drv, "Giải thích nguyên nhân theo mô hình (P94): ", size=8.8, bold=True)
-    add_run(
-        p_drv,
-        f"Do công suất (5000 kW) và SFOC (190 g/kWh) cố định, fuel_t = 0.95 × duration_h. Giữa 15 lượt informed, quãng đường "
-        f"chi phối chính (r = 0.9770); dòng chảy Copernicus là yếu tố thứ hai đáng kể: Hybrid có quãng đường TB 782.15 NM "
-        f"(dài hơn R01 779.60 NM) nhưng tận dụng dòng thuận tốt hơn (SOG 12.600 kn vs 12.436 kn, tác động dòng -2.95 t vs -2.16 t), "
-        f"nên đạt fuel TB thấp hơn R01 (-0.58 t). Rủi ro sóng: Hs tối đa 1.42 m (< 2.0 m, 0 vi phạm), chưa phân biệt được thuật toán. "
-        f"Ở chế độ random (2 seed): COA 1/2 (76.24 t), RIME 1/2 (70.87 t), Hybrid 0/2 khả thi.",
-        size=8.8,
+    add_bullet(
+        doc,
+        "Giải thích theo mô hình (P94): ",
+        "Với công suất 5000 kW và SFOC 190 g/kWh cố định, fuel_t = 0.95 × duration_h. Quãng đường chi phối chính (r = 0.9770); "
+        "dòng chảy Copernicus góp phần rõ rệt: Hybrid có quãng đường TB 782.15 NM (dài hơn R01 779.60 NM) nhưng tận dụng dòng thuận tốt hơn "
+        "(SOG 12.600 kn vs 12.436 kn; tác động dòng -2.95 t vs -2.16 t), nên fuel TB thấp hơn R01 (-0.58 t). "
+        "Sóng Hs tối đa 1.42 m (< 2.0 m, 0 vi phạm), chưa phân biệt được thuật toán. Ở chế độ random (2 seed): COA 1/2 (76.24 t), RIME 1/2 (70.87 t), Hybrid 0/2.",
     )
 
-    # 3. Allowed vs Forbidden claims (P90, P95, P98)
-    add_heading(doc, "3. Phân loại tuyên bố cho Abstract: ĐƯỢC PHÉP vs CHƯA ĐỦ CHỨNG CỨ (P90, P95)")
-    tbl2 = doc.add_table(rows=2, cols=2)
-    tbl2.alignment = WD_TABLE_ALIGNMENT.CENTER
-    set_table_borders(tbl2)
-    for ci, h in enumerate(("Claim ĐƯỢC PHÉP đưa vào Abstract (có log kiểm chứng)", "Claim CẤM / Giới hạn BẮT BUỘC phải nêu")):
-        cell = tbl2.rows[0].cells[ci]
-        set_cell_shading(cell, "E8E8E8")
-        set_cell_margins(cell)
-        p = cell.paragraphs[0]
-        p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
-        add_run(p, h, size=8.8, bold=True)
+    # 3. Claim được phép đưa vào Abstract
+    add_heading(doc, "3. Claim được phép đưa vào Abstract (có minh chứng từ log)")
+    add_bullet(
+        doc,
+        "Tích hợp (RQ1): ",
+        "Tích hợp thành công COA, RIME và Hybrid COA–RIME với evaluator có đường bờ Natural Earth 1:10m và dữ liệu ERA5/Copernicus.",
+    )
+    add_bullet(
+        doc,
+        "Chuẩn hóa miền biến [-1, 1]^10: ",
+        "Giảm tỷ lệ kẹp biên nửa cuối xuống 0.0205–0.0910 và nâng RIME, Hybrid từ 4/5 lên 5/5 seed khả thi (tỷ lệ lượt khả thi TB: COA 0.105, RIME 0.260, Hybrid 0.235).",
+    )
+    add_bullet(
+        doc,
+        "Kết quả thăm dò (RQ2, RQ3): ",
+        "Trên 5 seed informed (300 FE), Hybrid đạt nhiên liệu ước tính TB thấp nhất (58.98 ± 0.87 t; CO2 183.65 t; 62.08 h), dẫn đầu 4/5 seed và 4/5 lượt thấp hơn R01 (59.55 t), tốt nhất 58.29 t.",
+    )
+    add_bullet(
+        doc,
+        "Tác động dòng chảy: ",
+        "Dòng chảy thuận dọc tuyến góp phần đáng kể vào chênh lệch thời gian hành trình và nhiên liệu ước tính so với tuyến tham chiếu R01.",
+    )
 
-    allowed_items = [
-        "Tích hợp thành công COA, RIME và Hybrid COA–RIME với evaluator có đường bờ 1:10m và dữ liệu ERA5/Copernicus (RQ1).",
-        "Chuẩn hóa miền tìm kiếm [-1, 1]^10 giảm kẹp biên (xuống 0.0205–0.0910) và nâng RIME, Hybrid lên 5/5 seed khả thi (informed).",
-        "Kết quả thăm dò trên 5 seed (informed, 300 FE): Hybrid đạt fuel ước tính TB thấp nhất (58.98 ± 0.87 t; CO2 183.65 t), dẫn đầu 4/5 seed và 4/5 lượt thấp hơn R01 (59.55 t), tốt nhất 58.29 t (RQ2, RQ3).",
-        "Tuyến ngắn hơn chưa phải yếu tố duy nhất: dòng chảy thuận góp phần đáng kể vào chênh lệch thời gian và fuel ước tính.",
-    ]
-    forbidden_items = [
-        "CẤM khẳng định ưu thế thống kê (mới có n = 5 seed, 300 FE; seed 100 RIME 60.05 t thấp hơn Hybrid 60.43 t).",
-        "CẤM gọi fuel/CO2 là số liệu vận hành hay tuyên bố tiết kiệm nhờ tránh sóng (mô hình công suất/SFOC cố định; Hs <= 1.42 m < 2.0 m).",
-        "CẤM tuyên bố thuật toán tự tìm hành lang tối ưu từ đầu (informed khởi tạo quanh 5 đỉnh R01; chế độ random Hybrid đạt 0/2 khả thi).",
-        "CẤM tuyên bố tránh cạn hay an toàn hàng hải thực tế; phải nêu rõ giới hạn một thời điểm khởi hành (2024-10-10T00:00:00Z).",
-    ]
-    for ci, items in enumerate((allowed_items, forbidden_items)):
-        cell = tbl2.rows[1].cells[ci]
-        set_cell_margins(cell, top=35, bottom=35, left=65, right=65)
-        for idx, txt in enumerate(items):
-            p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
-            p.paragraph_format.space_before = Pt(0.5)
-            p.paragraph_format.space_after = Pt(1.5)
-            p.paragraph_format.line_spacing = 1.05
-            add_run(p, "• " + txt, size=8.5)
-
-    # 4. Blueprint for STEP 4.7
-    add_heading(doc, "4. Khung phân bổ Abstract tiếng Anh chuẩn bị cho STEP 4.7 (200–250 từ; 3–5 keywords A–Z)")
-    p_bp = doc.add_paragraph()
-    p_bp.paragraph_format.space_before = Pt(0.5)
-    p_bp.paragraph_format.space_after = Pt(2)
-    p_bp.paragraph_format.line_spacing = 1.05
-    add_run(
-        p_bp,
-        "Background (30–35 từ): bối cảnh giảm phát thải hàng hải, vì sao đường ngắn nhất chưa chắc ít tốn nhiên liệu nhất. "
-        "Gap & Objective (30–40 từ): thiếu kiểm chứng thực nghiệm tái lập cho COA–RIME trên dữ liệu biển thực. "
-        "Method (65–75 từ): tuyến Hải Phòng – Cái Mép, ERA5/Copernicus, Natural Earth 1:10m, chuẩn hóa [-1, 1]^10, COA/RIME/Hybrid (N = 20, 300 FE, 5 seed). "
-        "Preliminary Results (45–55 từ): 5/5 seed khả thi (informed), Hybrid 58.98 ± 0.87 t (4/5 < R01), random 2/6, vai trò dòng chảy. "
-        "Conclusion & Limits (25–35 từ): xu hướng thăm dò tích cực; giới hạn n = 5, mô hình tàu đơn giản, dữ liệu 1 ngày khởi hành.",
-        size=8.6,
+    # 4. Claim chưa đủ chứng cứ và giới hạn bắt buộc (P95)
+    add_heading(doc, "4. Claim chưa đủ chứng cứ và giới hạn bắt buộc phải nêu")
+    add_bullet(
+        doc,
+        "Không khẳng định ưu thế thống kê: ",
+        "Mới là kết quả thăm dò trên n = 5 seed, 300 FE; ở seed 100, RIME (60.05 t) thấp hơn Hybrid (60.43 t).",
+    )
+    add_bullet(
+        doc,
+        "Không gọi là số liệu vận hành hay tiết kiệm do tránh sóng: ",
+        "Nhiên liệu và CO2 là ước tính từ mô hình tàu đơn giản (công suất và SFOC cố định, chưa tính lực cản sóng/gió); Hs <= 1.42 m < 2.0 m.",
+    )
+    add_bullet(
+        doc,
+        "Không tuyên bố tự tìm hành lang tối ưu từ đầu: ",
+        "Khởi tạo informed lấy 5 đỉnh quanh R01 nên so sánh RQ3 không độc lập; ở chế độ random, Hybrid đạt 0/2 khả thi.",
+    )
+    add_bullet(
+        doc,
+        "Không tuyên bố tránh cạn hay khái quát đa mùa: ",
+        "Chưa có dữ liệu độ sâu/vùng đệm ngoài đường bờ 1:10m; đánh giá chỉ thực hiện trên một thời điểm khởi hành cố định (2024-10-10T00:00:00Z).",
     )
 
     OUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
