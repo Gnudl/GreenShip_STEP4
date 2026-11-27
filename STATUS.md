@@ -12,8 +12,9 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 | 4.3 | Bộ chuyển vector thành tuyến (adapter) | Xong, tag `adapter-v2`, đã bổ sung tùy chọn chuẩn hóa `[-1, 1]^10` (5/5 test đạt) |
 | 4.4 | Chạy thử COA, RIME, Hybrid | Xong, tag `hybrid-pilot-v1` |
 | **4.5** | **Thực nghiệm sơ bộ (miền chuẩn hóa `[-1, 1]^10`)** | **Xong: đủ 21/21 lượt, bảng, hình, kiểm toán độc lập đạt chuẩn, tag `preliminary-results-v2`** |
-| **4.6** | **Phân tích kết quả & Khóa phương án Abstract** | **Xong: chọn Phương án A (`05b_Paper_Decision_Memo.docx`, 1 trang, kiểm toán PASS)** |
-| 4.7–4.9 | Viết, rà soát và nộp Abstract iCDID 2027 | Sẵn sàng sang 4.7 |
+| **4.6** | **Phân tích kết quả & Khóa phương án Abstract** | **Xong: chọn Phương án A (`05b_Paper_Decision_Memo.docx`, kiểm toán PASS)** |
+| **4.7** | **Viết bản nháp Abstract tiếng Anh (v1)** | **Xong: `06_Abstract_Draft_v1.docx` (230–234 từ, 5 keywords A–Z, bảng đối chiếu 7 câu, đã khắc phục đủ góp ý kiểm toán)** |
+| 4.8–4.9 | Rà soát nhóm/GVHD, chốt `07_Abstract_Final.docx` và nộp iCDID 2027 | Sẵn sàng sang 4.8 |
 
 ## 2. Kết quả 4.5 bản chuẩn hóa `[-1, 1]^10` (N = 20, 300 FE, `departure_utc = 2024-10-10T00:00:00Z`)
 - Khởi tạo `informed` (5 seed: `1, 42, 100, 2024, 9999`): cả 3 thuật toán đều đạt **5/5 seed có tuyến khả thi** (không còn lỗi kẹp biên như đợt gốc `preliminary-results-v1` ở seed 100).
@@ -33,7 +34,7 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 6. Thời gian chạy bị ảnh hưởng bởi chạy song song 3–6 luồng và số lượt khả thi khác nhau giữa các thuật toán, không dùng làm mốc tốc độ tính toán độc lập.
 
 ## 4. Việc tiếp theo
-1. Sang **STEP 4.7**: soạn thảo bản nháp Abstract tiếng Anh 200–250 từ + 3–5 keywords A–Z (`output/step_4_7/06_Abstract_Draft_v1.docx`) bám sát khung đã khóa trong `05b_Paper_Decision_Memo.docx`.
+1. Sang **STEP 4.8**: cả nhóm và GVHD Nguyễn Hải Yến rà soát bản nháp `06_Abstract_Draft_v1.docx`, chốt thứ tự tác giả, điền email/SĐT tác giả liên hệ, hoàn thiện nhật ký sử dụng AI (`work/step_4_8/ai_usage_log.md`) và xuất `output/step_4_8/07_Abstract_Final.docx` (tag `abstract-final-v1`).
 
 ## 5. Cần bạn làm gì
-Xem qua bản quyết định 1 trang `output/step_4_6/05b_Paper_Decision_Memo.docx` và xác nhận chuyển sang **STEP 4.7**.
+Xem lại bản nháp `output/step_4_7/06_Abstract_Draft_v1.docx`, xác nhận danh sách tác giả/liên hệ và báo tôi khi sẵn sàng sang **STEP 4.8**.
