@@ -18,7 +18,7 @@
 | **Step 4.5** | Thùy, Nguyệt | 05/12/2026 | **Hoàn thành** | [`output/step_4_5/05_Preliminary_Results.csv`](./output/step_4_5/05_Preliminary_Results.csv) | `preliminary-results-v2` |
 | **Step 4.6** | Cả nhóm | 06/12/2026 | **Hoàn thành** | [`output/step_4_6/05b_Paper_Decision_Memo.docx`](./output/step_4_6/05b_Paper_Decision_Memo.docx) | *(N/A)* |
 | **Step 4.7** | Cả nhóm (Thùy chắp bút) | 07/12/2026 | **Hoàn thành** | [`output/step_4_7/06_Abstract_Draft_v1.docx`](./output/step_4_7/06_Abstract_Draft_v1.docx) | *(N/A)* |
-| **Step 4.8** | Cả nhóm | 08/12/2026 | Chưa bắt đầu | [`output/step_4_8/07_Abstract_Final.docx`](./output/step_4_8/07_Abstract_Final.docx) | `abstract-final-v1` |
+| **Step 4.8** | Cả nhóm | 08/12/2026 | **Hoàn thành** | [`output/step_4_8/07_Abstract_Final.docx`](./output/step_4_8/07_Abstract_Final.docx) | `abstract-final-v1` |
 | **Step 4.9** | Đại diện nộp bài | 09/12/2026 | Chưa bắt đầu | [`output/step_4_9/08_Submission_Confirmation/`](./output/step_4_9/08_Submission_Confirmation/) | *(N/A)* |
 
 ---

@@ -13,8 +13,9 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 | 4.4 | Chạy thử COA, RIME, Hybrid | Xong, tag `hybrid-pilot-v1` |
 | **4.5** | **Thực nghiệm sơ bộ (miền chuẩn hóa `[-1, 1]^10`)** | **Xong: đủ 21/21 lượt, bảng, hình, kiểm toán độc lập đạt chuẩn, tag `preliminary-results-v2`** |
 | **4.6** | **Phân tích kết quả & Khóa phương án Abstract** | **Xong: chọn Phương án A (`05b_Paper_Decision_Memo.docx`, kiểm toán PASS)** |
-| **4.7** | **Viết bản nháp Abstract tiếng Anh (v1)** | **Xong: `06_Abstract_Draft_v1.docx` (230–234 từ, 5 keywords A–Z, bảng đối chiếu 7 câu, đã khắc phục đủ góp ý kiểm toán)** |
-| 4.8–4.9 | Rà soát nhóm/GVHD, chốt `07_Abstract_Final.docx` và nộp iCDID 2027 | Sẵn sàng sang 4.8 |
+| **4.7** | **Viết bản nháp Abstract tiếng Anh (v1)** | **Xong: `06_Abstract_Draft_v1.docx` (1 trang, 229 từ Word) + `06b_Claim_Evidence_Mapping.docx`** |
+| **4.8** | **Rà soát 2 vòng & Chốt Abstract cuối** | **Xong: `07_Abstract_Final.docx` (1 trang, 235 từ Word, đủ 5/5 keywords & 4/4 thuật ngữ P118, tag `abstract-final-v1`); chờ nhóm/GVHD ký duyệt cuối trước khi bấm nộp** |
+| 4.9 | Nộp Abstract lên cổng iCDID 2027 (`https://scitechhub.uef.edu.vn/icdid2027/submit`) | Chờ thực hiện trước 09/12/2026 |
 
 ## 2. Kết quả 4.5 bản chuẩn hóa `[-1, 1]^10` (N = 20, 300 FE, `departure_utc = 2024-10-10T00:00:00Z`)
 - Khởi tạo `informed` (5 seed: `1, 42, 100, 2024, 9999`): cả 3 thuật toán đều đạt **5/5 seed có tuyến khả thi** (không còn lỗi kẹp biên như đợt gốc `preliminary-results-v1` ở seed 100).
@@ -34,7 +35,7 @@ Hạn nộp abstract: 10/12/2026 (mục tiêu nội bộ: 09/12). Hôm nay là 2
 6. Thời gian chạy bị ảnh hưởng bởi chạy song song 3–6 luồng và số lượt khả thi khác nhau giữa các thuật toán, không dùng làm mốc tốc độ tính toán độc lập.
 
 ## 4. Việc tiếp theo
-1. Sang **STEP 4.8**: cả nhóm và GVHD Nguyễn Hải Yến rà soát bản nháp `06_Abstract_Draft_v1.docx`, chốt thứ tự tác giả, điền email/SĐT tác giả liên hệ, hoàn thiện nhật ký sử dụng AI (`work/step_4_8/ai_usage_log.md`) và xuất `output/step_4_8/07_Abstract_Final.docx` (tag `abstract-final-v1`).
+1. Sang **STEP 4.9**: 3 thành viên và GVHD Nguyễn Hải Yến duyệt lần cuối `output/step_4_8/07_Abstract_Final.docx`, điền email/SĐT tác giả liên hệ trực tiếp trên cổng `https://scitechhub.uef.edu.vn/icdid2027/submit` (Track C2.S3), bấm nộp và lưu biên nhận + mã bài vào `output/step_4_9/08_Submission_Confirmation/`.
 
 ## 5. Cần bạn làm gì
-Xem lại bản nháp `output/step_4_7/06_Abstract_Draft_v1.docx`, xác nhận danh sách tác giả/liên hệ và báo tôi khi sẵn sàng sang **STEP 4.8**.
+Đọc duyệt lần cuối bản 1 trang `output/step_4_8/07_Abstract_Final.docx`, xin phê duyệt GVHD Nguyễn Hải Yến và chuẩn bị nộp cổng iCDID 2027 (trước 09/12/2026).
