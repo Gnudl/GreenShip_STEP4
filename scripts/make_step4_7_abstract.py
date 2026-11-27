@@ -117,13 +117,13 @@ def main():
 
     # 8 câu mạch lạc, sáng thoáng, 1 đoạn liền mạch chuẩn Abstract quốc tế (chỉ 1 cặp ngoặc định nghĩa COA)
     s1 = (
-        "Reducing fuel consumption and greenhouse emissions is a central priority in maritime transport, "
-        "yet the shortest geographic route rarely minimizes energy use when ocean currents and sea states "
+        "Reducing fuel consumption and greenhouse emissions is a central priority in green ship routing, "
+        "yet the shortest geographic path rarely minimizes energy use when ocean currents and sea states "
         "vary along a voyage."
     )
     s2 = (
-        "Recent metaheuristics such as the Crayfish Optimization Algorithm (COA) and RIME remain lightly "
-        "examined on real marine datasets under reproducible constraints."
+        "Although metaheuristic optimization supports weather-aware routing, the Crayfish Optimization "
+        "Algorithm (COA) and RIME remain lightly examined on real marine datasets under reproducible constraints."
     )
     s3 = (
         "This paper investigates whether a hybrid COA–RIME optimizer can generate lower-fuel coastal routes "
@@ -140,7 +140,7 @@ def main():
     )
     s6 = (
         f"Preliminary informed-initialization results show that all three methods consistently locate feasible "
-        f"routes, with hybrid COA–RIME reaching the lowest mean estimated fuel at {hyb_mean} t versus "
+        f"routes, with hybrid COA–RIME reaching the lowest mean estimated fuel consumption at {hyb_mean} t versus "
         f"{coa_mean} t for COA, {rime_mean} t for RIME, and {r01_fuel} t for the reference route by exploiting "
         f"favorable currents."
     )
